@@ -1,0 +1,139 @@
+// Draggable Overlay Styles
+.youtube-overlay {
+    background: #000;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    overflow: visible;
+    transition: height 0.3s ease;
+    touch-action: none;
+    
+    &.dragging {
+        cursor: grabbing !important;
+        user-select: none;
+        
+        * {
+            pointer-events: none;
+        }
+        
+        .youtube-overlay-header {
+            cursor: grabbing !important;
+        }
+    }
+    
+    &.resizing {
+        user-select: none;
+        
+        * {
+            pointer-events: none;
+        }
+        
+        .youtube-overlay-resize-handle {
+            cursor: nwse-resize !important;
+        }
+    }
+    
+    &.pinching {
+        user-select: none;
+    }
+    
+    .youtube-overlay-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+        background: rgba(0, 0, 0, 0.8);
+        cursor: grab;
+        user-select: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        touch-action: none;
+        
+        &:active {
+            cursor: grabbing;
+        }
+        
+        .overlay-title {
+            color: #fff;
+            font-size: 0.875rem;
+            flex: 1;
+            pointer-events: none;
+        }
+        
+        .overlay-controls {
+            display: flex;
+            gap: 0.5rem;
+            pointer-events: auto;
+            
+            .overlay-control-btn {
+                background: transparent;
+                border: none;
+                color: #fff;
+                cursor: pointer;
+                padding: 0.25rem 0.5rem;
+                border-radius: 4px;
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.2s;
+                touch-action: manipulation;
+                
+                &:hover {
+                    background: rgba(255, 255, 255, 0.2);
+                }
+                
+                &:active {
+                    background: rgba(255, 255, 255, 0.3);
+                }
+            }
+        }
+    }
+    
+    &.minimized {
+        .youtube-overlay-content,
+        .youtube-overlay-resize-handle {
+            display: none;
+        }
+    }
+    
+    .youtube-overlay-content {
+        width: 100%;
+        height: calc(100% - 40px);
+        position: relative;
+        overflow: hidden;
+        
+        .overlay-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            pointer-events: auto;
+        }
+    }
+    
+    .youtube-overlay-resize-handle {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 24px;
+        height: 24px;
+        background: rgba(0, 0, 0, 0.6);
+        border-top-left-radius: 8px;
+        cursor: nwse-resize;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        touch-action: none;
+        
+        &:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .resize-handle-icon {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+    }
+}

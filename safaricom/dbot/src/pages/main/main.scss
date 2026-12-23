@@ -1,0 +1,1287 @@
+@use 'components/shared/styles/constants' as *;
+@use 'components/shared/styles/mixins' as *;
+
+// Nav colour tokens (golden strip, dark bronze pill with gold text for the active tab)
+:root {
+    --nav-bg: linear-gradient(90deg, #f7d774 0%, #e6b422 50%, #c99a1b 100%); // golden tab strip
+    --nav-item-bg: transparent;
+    --nav-active-bg: #2b1d00; // solid dark bronze; shared tabs use it as a background-color
+    --nav-active-gradient: linear-gradient(135deg, #3d2b00 0%, #1f1500 100%);
+    --nav-icon-glow: rgba(255, 244, 204, 0.7); // soft cream halo behind tab icons
+    // A ring rather than a drop shadow: the strip clips anything that spills below it
+    --nav-active-glow: inset 0 1px 0 rgba(255, 215, 0, 0.25), 0 0 0 1px rgba(255, 213, 79, 0.55);
+    --nav-hover-bg: rgba(43, 29, 0, 0.12);
+    --nav-icon-color: #5c4300; // deep bronze icons
+    --nav-text-color: #2b1d00; // dark text reads on the gold strip
+    --nav-active-text-color: #ffd54f; // gold text and icons on the dark active pill
+}
+
+// Main navigation strip only: black strip, purple tab pills with white text,
+// white pill with purple text for the selected tab.
+// Scoped to this list so tabs elsewhere (run panel, modals) keep the defaults above.
+.dc-tabs__list--main__tabs {
+    --nav-bg: #000000;
+    --nav-item-bg: #7b2cbf;
+    --nav-active-bg: #ffffff;
+    --nav-active-gradient: #ffffff;
+    --nav-icon-glow: transparent;
+    --nav-active-glow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+    --nav-hover-bg: #9d4edd;
+    --nav-icon-color: #ffffff;
+    --nav-text-color: #ffffff;
+    --nav-active-text-color: #5a189a;
+}
+
+.run-panel {
+    // fix for the RTL issue on tab active line
+    .dc-tabs__active-line {
+        right: auto;
+    }
+}
+
+// Removed tabs-shadow to fix mobile edge fading issue
+
+.main {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: calc(100vh - 4rem);
+    padding: 0;
+
+    @include mobile-or-tablet-screen {
+        height: calc(100vh - 3.5rem);
+        padding: 0;
+    }
+
+    &__container {
+        position: relative;
+        border: none;
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+
+        @include mobile-or-tablet-screen {
+            padding-bottom: var(--mobile-footer-height, 6rem);
+        }
+
+        &.no-scroll {
+            overflow: hidden;
+        }
+
+        &--active {
+            &:before {
+                content: '';
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: rgb(0 0 0 / 72%);
+                opacity: 0.7;
+                z-index: 100;
+            }
+        }
+
+        .dc-tabs {
+            // Keep the tab column to the viewport width; an auto column grows to fit
+            // the widest child and pushes tab content off the right edge
+            grid-template-columns: minmax(0, 1fr);
+
+            &__active-line {
+                display: none !important;
+            }
+
+            &__active {
+                background: var(--nav-active-gradient) !important;
+                color: var(--nav-active-text-color) !important;
+                box-shadow: var(--nav-active-glow) !important;
+                border: none !important;
+                font-weight: 900 !important;
+
+                * {
+                    color: var(--nav-active-text-color) !important;
+                    font-weight: 900 !important;
+                }
+
+                svg,
+                svg *,
+                svg > path,
+                svg > g > path,
+                svg > rect {
+                    fill: var(--nav-active-text-color) !important;
+                    stroke: none !important;
+                    filter: none !important;
+                }
+            }
+
+            &__list {
+                background: var(--nav-bg) !important;
+                box-shadow: inset 0 -1px 0 rgba(43, 29, 0, 0.25);
+                justify-content: flex-start;
+                border-bottom: none !important;
+                padding: 0;
+                margin: 0;
+                gap: 0;
+
+                .dc-tabs__item {
+                    width: auto !important;
+                    padding: 0.5rem 1.2rem !important;
+                    margin: 0.25rem 0.25rem !important;
+                    flex-shrink: 0;
+                    border-radius: 999px !important;
+                    transition:
+                        background 0.2s ease,
+                        box-shadow 0.2s ease !important;
+                    background: var(--nav-item-bg) !important;
+                    color: var(--nav-text-color) !important;
+                    font-weight: 600 !important;
+                    position: relative;
+                    overflow: hidden;
+
+                    * {
+                        color: var(--nav-text-color) !important;
+                        font-weight: 500 !important;
+                    }
+
+                    svg {
+                        filter: drop-shadow(0 0 2px var(--nav-icon-glow)) !important;
+                    }
+
+                    svg,
+                    svg *,
+                    svg > path,
+                    svg > g > path,
+                    svg > rect {
+                        fill: var(--nav-icon-color) !important;
+                        stroke: none !important;
+                    }
+
+                    &:hover:not(.dc-tabs__active) {
+                        background: var(--nav-hover-bg) !important;
+                        transform: none !important;
+                        box-shadow: none !important;
+                    }
+                }
+
+                &:not(&--header-fit-content) {
+                    justify-content: flex-start !important;
+                }
+
+                // Desktop: scroll sideways when the tabs don't fit, so the last
+                // tabs (e.g. Dual Edge) aren't clipped off the right edge.
+                overflow-x: auto;
+                overflow-y: hidden;
+                flex-wrap: nowrap;
+                scrollbar-width: thin;
+
+                &::-webkit-scrollbar {
+                    height: 4px;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: rgba(157, 78, 221, 0.6);
+                    border-radius: 2px;
+                }
+
+                @include mobile-or-tablet-screen {
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    -webkit-overflow-scrolling: touch;
+                    touch-action: pan-x;
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                    flex-wrap: nowrap;
+
+                    &::-webkit-scrollbar {
+                        display: none;
+                    }
+                }
+
+                &--header {
+                    &--main {
+                        &__tabs {
+                            @include mobile-or-tablet-screen {
+                                width: 100%;
+                                overflow-x: auto;
+                                overflow-y: hidden;
+                                -webkit-overflow-scrolling: touch;
+                                touch-action: pan-x;
+                                -ms-overflow-style: none;
+                                scrollbar-width: none;
+                                padding: 0;
+
+                                &::-webkit-scrollbar {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &--border-bottom {
+                    @include mobile-or-tablet-screen {
+                        border-bottom: 0;
+                    }
+                }
+            }
+
+            &__content {
+                height: 100vh;
+                min-height: 100vh;
+                flex: 1;
+                margin: 0;
+                padding: 0;
+                position: relative;
+                overflow: hidden;
+
+                &:has(.competition-container),
+                &.competition-tab-active {
+                    overflow-y: auto !important;
+                    overflow-x: hidden !important;
+                    -webkit-overflow-scrolling: touch;
+                    height: 100vh;
+                    max-height: 100vh;
+                }
+
+                // Auto Trader, Pro Scanner and Matches have more content than fits on screen: let them scroll
+                &:has(.auto-trader),
+                &:has(.pro-scanner),
+                &:has(.matches-container) {
+                    overflow-y: auto !important;
+                    overflow-x: hidden !important;
+                    -webkit-overflow-scrolling: touch;
+                }
+
+                .competition-container {
+                    height: auto;
+                    min-height: 100%;
+                    width: 100%;
+                    padding-bottom: 8rem;
+                }
+
+                @include mobile-or-tablet-screen {
+                    width: 100%;
+                    overflow-x: auto;
+                    padding-bottom: 6rem;
+
+                    &:has(.competition-container),
+                    &.competition-tab-active,
+                    &:has(.auto-trader),
+                    &:has(.pro-scanner),
+                    &:has(.matches-container) {
+                        overflow-y: auto !important;
+                        overflow-x: hidden !important;
+                        -webkit-overflow-scrolling: touch;
+                        height: calc(100vh - 3.5rem - 6rem) !important;
+                        max-height: calc(100vh - 3.5rem - 6rem) !important;
+                        padding-bottom: 0 !important;
+                    }
+
+                    .competition-container {
+                        height: auto !important;
+                        min-height: calc(100% + 20rem) !important;
+                        width: 100%;
+                        padding-bottom: 25rem !important;
+                        box-sizing: border-box;
+                    }
+
+                    &--no-result {
+                        @include flex-center;
+
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        height: 100vh;
+                        margin-top: 5rem;
+
+                        svg {
+                            margin-bottom: 2.4rem;
+                        }
+
+                        h1 {
+                            margin-bottom: 0.8rem;
+                        }
+
+                        span {
+                            word-break: break-word;
+                            text-align: center;
+                        }
+                    }
+                }
+
+                &--main {
+                    &__tabs {
+                        display: flex;
+                        justify-content: space-between;
+
+                        @include mobile-or-tablet-screen {
+                            flex-direction: column;
+                            background-color: var(--general-section-1);
+                        }
+                    }
+                }
+            }
+
+            &__item {
+                border-top-left-radius: 1rem;
+                border-top-right-radius: 1rem;
+                height: 4.8rem;
+                padding: 0 2rem;
+                width: auto;
+
+                @include flex-center;
+
+                svg {
+                    padding-inline-end: 0;
+                    margin-inline-end: 0.8rem;
+
+                    @include mobile-or-tablet-screen {
+                        margin-inline-end: 0.4rem;
+                    }
+                }
+
+                &__icon {
+                    @include mobile-or-tablet-screen {
+                        padding-top: 0.5rem;
+                    }
+                }
+            }
+        }
+    }
+
+    &__run-strategy-wrapper {
+        inset-inline-end: 1.6rem;
+        top: 1.6rem;
+        z-index: 2;
+
+        @include desktop-screen {
+            position: absolute;
+        }
+
+        .animation {
+            &__button#db-animation {
+                &__run-button {
+                    background-color: var(--purchase-main-1);
+                }
+
+                &__stop-button {
+                    background-color: var(--button-primary-hover);
+                }
+            }
+
+            &__container {
+                background-color: var(--general-main-1);
+            }
+        }
+    }
+
+    &__sidebar-wrapper {
+        &--active {
+            position: fixed;
+            right: 0;
+        }
+
+        &--hidden {
+            display: none;
+        }
+    }
+}
+
+/* Bouncing rocket next to SpeedBot tab (in submenu) */
+.nav-rocket {
+    display: inline-block;
+    margin-left: 0.4rem;
+    animation: rocketBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes nav-underline {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        filter: hue-rotate(30deg);
+    }
+    100% {
+        filter: hue-rotate(0deg);
+    }
+}
+
+/* Crown icon next to Matches tab */
+.nav-crown {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 1.2em;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+    vertical-align: middle;
+    background: transparent !important;
+}
+
+/* Matches label styling */
+.nav-matches-label {
+    background: transparent !important;
+    vertical-align: middle;
+}
+
+/* SpeedBot label - no background, matches other headings */
+.nav-speedbot-label {
+    display: inline-block;
+    margin-left: 0.2rem;
+}
+
+@keyframes rocketBounce {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-3px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-3px) rotate(5deg);
+    }
+}
+
+.animation__wrapper {
+    .animation {
+        &__button#db-animation {
+            &__run-button {
+                background-color: var(--purchase-main-1);
+            }
+
+            &__stop-button {
+                background-color: var(--button-primary-hover);
+            }
+        }
+    }
+}
+
+.bot-stopped-dialog {
+    @include mobile-or-tablet-screen {
+        padding: 2rem;
+    }
+
+    .dc-dialog {
+        position: relative;
+
+        &__header-wrapper {
+            margin: 0 0 2.4rem;
+        }
+
+        &__content {
+            &__header {
+                display: flex;
+                justify-content: space-between;
+                margin: 0 0 2.4rem;
+
+                .dc-icon {
+                    cursor: pointer;
+                }
+            }
+        }
+
+        @include mobile-or-tablet-screen {
+            &__footer {
+                flex-wrap: unset;
+
+                .dc-dialog__button {
+                    padding: 0;
+                    width: 40%;
+                    min-width: unset;
+                    flex-basis: unset;
+
+                    &:first-child {
+                        margin-right: 1rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.dashboard {
+    &__chart-wrapper {
+        position: relative;
+        height: var(--tab-content-height);
+        width: 100%;
+        transition: all 0.4s;
+
+        @include mobile-or-tablet-screen {
+            height: var(--tab-content-height-mobile);
+            padding-bottom: 6rem;
+            background: var(--general-main-1);
+
+            .smartcharts {
+                height: calc(100% - 4rem);
+                z-index: 1;
+
+                &:has(.stxMenuActive) {
+                    z-index: 99;
+                    transition: all 1s ease-out;
+                }
+            }
+        }
+
+        &--expanded {
+            width: calc(100vw - 39.8rem);
+        }
+
+        &--modal {
+            width: 40rem;
+        }
+    }
+
+    &__toolbox {
+        position: absolute;
+        top: 0;
+        inset-inline-start: 0;
+        width: 23.6rem;
+        padding: 0.8rem;
+        background: var(--general-main-1);
+        z-index: 1;
+
+        .db-toolbox {
+            &__title {
+                height: 2.6rem;
+                line-height: 2.6rem;
+                position: relative;
+                cursor: pointer;
+
+                &__chevron {
+                    position: absolute;
+                    inset-inline-end: 0;
+                    top: 0.3rem;
+                    transition: transform 0.3s ease;
+
+                    &--active {
+                        transform: rotate(180deg);
+                        top: -0.2rem;
+                    }
+                }
+            }
+
+            &__content {
+                border: solid 1px var(--general-section-1);
+            }
+
+            &__category-menu {
+                height: calc(100vh - 33.6rem);
+                overflow-y: scroll;
+            }
+
+            &__search {
+                padding: 1.3rem 0.8rem;
+                height: 6rem;
+            }
+
+            &__content-wrapper {
+                height: 0;
+            }
+
+            &__content-wrapper.active {
+                height: 100%;
+            }
+        }
+    }
+
+    &__run-strategy-wrapper {
+        inset-inline-end: 1.6rem;
+        top: 1.6rem;
+        z-index: 2;
+
+        @include desktop-screen {
+            position: absolute;
+        }
+
+        .animation {
+            &__button {
+                background-color: var(--purchase-main-1);
+            }
+
+            &__container {
+                background-color: var(--general-main-1);
+            }
+        }
+    }
+
+    &__sidebar-wrapper {
+        &--active {
+            position: fixed;
+            inset-inline-end: 0;
+        }
+
+        &--hidden {
+            display: none;
+        }
+    }
+}
+
+.bot-builder {
+    position: absolute;
+    top: 6.6rem;
+    inset-inline-start: 1.6rem;
+    z-index: -1;
+    background: var(--general-main-1);
+    height: var(--tab-content-height);
+
+    .injectionDiv {
+        .blocklyTrash {
+            transition: all 0.4s;
+
+            @include mobile-or-tablet-screen {
+                display: none;
+            }
+        }
+    }
+
+    &--tour-active {
+        .blocklyTrash {
+            display: none;
+        }
+    }
+
+    &--active {
+        z-index: 1;
+    }
+
+    &--inactive {
+        display: none;
+    }
+
+    @include mobile-or-tablet-screen {
+        top: 5.6rem;
+        inset-inline-start: 0;
+        width: 100vw;
+        height: var(--tab-content-height-mobile);
+        padding-bottom: 6rem;
+    }
+}
+
+// White surface palette. Overriding the theme tokens recolours everything that uses them
+// (backgrounds, cards, toolbox, drawer, stats) without touching each component.
+@mixin white-surface {
+    --general-main-1: #ffffff;
+    --general-main-2: #ffffff;
+    --general-section-1: #f5f6f8;
+    --general-section-2: #f5f6f8;
+    --general-section-3: #ffffff;
+    --general-section-4: #ffffff;
+    --general-section-5: #eef0f3;
+    --general-section-6: #eef0f3;
+    --general-hover: #eef0f3;
+    --general-active: #e3e7ec;
+    --state-normal: #ffffff;
+    --state-hover: #eef0f3;
+    --state-active: #e3e7ec;
+    --text-general: #333333;
+    --text-prominent: #333333;
+    --text-hint: #333333;
+    --text-less-prominent: #6e6e6e;
+    --text-primary: #6e6e6e;
+    --text-disabled: #999999;
+    --text-profit-success: #00a79e;
+    --text-loss-danger: #cc2e3d;
+    --icon-black-plus: #333333;
+    --border-normal: #e3e7ec;
+    --border-divider: #e3e7ec;
+    --fill-normal: #ffffff;
+
+    color: var(--text-general);
+}
+
+// Bot Builder and Run Panel: white in both themes
+.bot-builder,
+.run-panel,
+.run-panel__container--mobile,
+.main__run-strategy-wrapper {
+    @include white-surface;
+}
+
+// The page background shows around the workspace; make that frame white too
+.bot-dashboard:has(.bot-builder--active) .main {
+    background: #ffffff;
+}
+
+// Light theme: gold stays on the tab strip only; the pages inside the tabs are white.
+// Dark theme pages keep their own dark styling.
+.theme--light .dc-tabs--main__tabs > .dc-tabs__content {
+    @include white-surface;
+}
+
+.theme--light .main {
+    background: #ffffff;
+}
+
+// Dark theme paints Blockly's canvas and input fields black; keep them white inside the Bot Builder
+.theme--dark .bot-builder {
+    .blocklySvg {
+        background-color: #ffffff;
+    }
+
+    .zelos-renderer.zelos_renderer-theme .blocklyMainBackground,
+    .flyout .zelos-renderer.classic-theme .blocklyMainBackground,
+    .zelos-renderer.zelos_renderer-theme rect.blocklyFieldRect.blocklyDropdownRect,
+    .flyout rect.blocklyFieldRect.blocklyDropdownRect,
+    .zelos-renderer.zelos_renderer-theme .blocklyNonEditableText > rect:not(.blocklyDropdownRect),
+    .zelos-renderer.zelos_renderer-theme .blocklyEditableText > rect:not(.blocklyDropdownRect),
+    .blocklyPath[fill='#fff'],
+    .blocklyOutlinePath {
+        fill: #ffffff !important;
+    }
+
+    // Dropdown arrows are white images that light mode inverts to black; dark mode stops inverting them
+    .zelos-renderer.zelos_renderer-theme .blocklyEditableText > image,
+    .zelos-renderer.zelos_renderer-theme .blocklyNonEditableText > image {
+        filter: invert(1);
+    }
+}
+
+#react-joyride-step-6 {
+    .onboard__label {
+        margin-bottom: 1.6rem;
+    }
+}
+
+#react-joyride-step-4 {
+    .__floater__arrow {
+        span {
+            inset-inline-end: 0;
+        }
+    }
+}
+
+.onboard {
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2.4rem;
+        margin-top: -2rem;
+
+        &--close {
+            cursor: pointer;
+        }
+    }
+
+    &__steps {
+        @media (height <= 730px) {
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+    }
+
+    &__label {
+        text-align: left;
+        margin-bottom: 2.4rem;
+    }
+
+    &__container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2.4rem;
+
+        img {
+            width: 97%;
+        }
+
+        .initial-loader {
+            width: 33rem;
+            height: 18rem;
+        }
+    }
+
+    &__content {
+        text-align: left;
+
+        @include rtl {
+            text-align: right;
+        }
+
+        p {
+            font-size: 1.4rem;
+        }
+
+        &__block {
+            &:first-child {
+                margin-bottom: 2.4rem;
+            }
+        }
+    }
+}
+
+.joyride-content {
+    font-size: 1.4rem;
+
+    @media (height <= 790px) {
+        max-height: 46vh;
+        overflow-y: auto;
+    }
+
+    &__left {
+        text-align: start;
+
+        &__step-three {
+            margin-bottom: 0.8rem;
+        }
+    }
+
+    &__sub-title {
+        margin-top: 1rem;
+    }
+
+    ul {
+        list-style: disc;
+        margin-left: 4rem;
+        margin-top: 1rem;
+
+        li {
+            margin-bottom: 1rem;
+        }
+    }
+
+    video {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    &__with-icon {
+        display: flex;
+        margin-bottom: 1rem;
+
+        &__right {
+            margin-left: 0.8rem;
+        }
+
+        &__left {
+            margin: 0.3rem 0 0 1.2rem;
+
+            @include mobile-or-tablet-screen {
+                margin: 0;
+
+                svg {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
+
+.dbot-slider {
+    @include flex-center(flex-start);
+
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    padding: 1.6rem;
+    border-top: solid 1px var(--border-normal);
+    z-index: 1000;
+    background-color: var(--general-main-1);
+
+    &--tour-position {
+        top: 0;
+
+        .progress-bar-circle:first-child {
+            display: none;
+        }
+    }
+
+    &--active {
+        height: auto;
+        min-height: 18rem;
+    }
+
+    &__navbar {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1.6rem;
+        width: 100%;
+        margin-bottom: 1.8rem;
+    }
+
+    &__title {
+        margin-bottom: 0.8rem;
+    }
+
+    &__label {
+        margin-bottom: 0.8rem;
+    }
+
+    &__content {
+        text-align: center;
+        padding: 0 1.6rem;
+        margin-bottom: 1.6rem;
+
+        @include mobile-or-tablet-screen {
+            line-height: 1.8;
+        }
+
+        &:last-child {
+            margin-bottom: 3rem;
+        }
+    }
+
+    &__image,
+    &__media {
+        background: var(--general-section-1);
+        text-align: center;
+        width: 100%;
+        height: 55%;
+        margin-bottom: 1.6rem;
+    }
+
+    img {
+        height: 100%;
+    }
+
+    video {
+        height: 100%;
+        width: 65%;
+    }
+
+    &__progress-bar {
+        margin: 1.6rem 0;
+    }
+
+    &__status {
+        width: 100%;
+        position: fixed;
+        bottom: 1.6rem;
+    }
+
+    &__button-group {
+        display: flex;
+        padding: 0 1.6rem;
+
+        button {
+            height: 4rem;
+            width: 100%;
+            border: 0.2rem solid $color-grey-1;
+            background: $color-white;
+            border-radius: 0.4rem;
+            outline: none;
+            cursor: pointer;
+            margin-inline-end: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &.default {
+                background: transparent;
+            }
+
+            &.danger {
+                background: $color-red;
+                border: none;
+                margin-right: 0;
+
+                span {
+                    color: $color-white;
+                }
+            }
+        }
+    }
+
+    &__bot-builder-tour {
+        height: 16rem;
+        background: var(--general-section-1);
+
+        .dbot-slider {
+            width: 100%;
+
+            &__status {
+                @include flex-center(flex-start);
+            }
+
+            &__progress-bar {
+                width: 50%;
+                margin-bottom: unset;
+
+                @include flex-center(flex-start);
+
+                margin-inline-start: 1rem;
+
+                .progress-bar-circle {
+                    opacity: 0.16;
+                }
+            }
+
+            &__button-group {
+                width: 50%;
+                display: flex;
+                justify-content: center;
+
+                .default {
+                    background: transparent;
+
+                    span {
+                        color: var(--text-prominent);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes blink {
+    0%,
+    100% {
+        border: 1px solid $color-red;
+    }
+
+    50% {
+        border: 1px solid transparent;
+    }
+}
+
+.dbot-tour-blink {
+    animation: blink 1.25s infinite;
+    animation: blink 1.25s ease-in infinite;
+    animation: blink 1.25s ease-in infinite;
+    border-radius: $BORDER-RADIUS * 12.5;
+    height: 2.5rem !important;
+    width: 2.5rem !important;
+    padding: 0.2rem 0;
+
+    @include flex-center;
+}
+
+.beta-server-bot {
+    color: var(--brand-red-coral);
+    margin-left: 8px;
+    padding: 4px 8px;
+    height: 22px;
+    border-radius: 16px;
+    font-size: 1.2rem;
+    border: 2px solid var(--brand-red-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Navigation tabs — all colours via CSS variables so they match the :root tokens above
+.main__container .main__tabs .dc-tabs__item {
+    color: var(--nav-text-color) !important;
+    font-weight: 500 !important;
+    font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 14px !important;
+    background: var(--nav-item-bg) !important;
+
+    * {
+        color: var(--nav-text-color) !important;
+        font-weight: 500 !important;
+        font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+
+    span,
+    div,
+    p,
+    label {
+        color: var(--nav-text-color) !important;
+        font-weight: 500 !important;
+        font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+
+    svg {
+        position: relative;
+        filter: drop-shadow(0 0 2px var(--nav-icon-glow));
+
+        &::before {
+            display: none;
+        }
+    }
+
+    svg,
+    svg > path,
+    svg > g > path,
+    svg > * {
+        fill: var(--nav-icon-color) !important;
+        stroke: none !important;
+        filter: none !important;
+    }
+
+    &.dc-tabs__active {
+        background: var(--nav-active-gradient) !important;
+        box-shadow: var(--nav-active-glow) !important;
+        color: var(--nav-active-text-color) !important;
+        font-weight: bold !important;
+        font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-size: 14px !important;
+
+        * {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+            font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+
+        span,
+        div,
+        p,
+        label {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+            font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+
+        svg {
+            filter: none;
+
+            &::before {
+                display: none;
+            }
+        }
+
+        svg,
+        svg > path,
+        svg > g > path,
+        svg > * {
+            fill: var(--nav-active-text-color) !important;
+            stroke: none !important;
+            filter: none !important;
+        }
+    }
+
+    &:hover:not(.dc-tabs__active) {
+        color: var(--nav-text-color) !important;
+        background: var(--nav-hover-bg) !important;
+        transition: all 0.2s ease;
+
+        * {
+            color: var(--nav-text-color) !important;
+            font-weight: 500 !important;
+        }
+
+        svg,
+        svg > path,
+        svg > g > path {
+            fill: var(--nav-icon-color) !important;
+            stroke: none !important;
+            filter: none !important;
+        }
+    }
+}
+
+// Force all tab text and icons
+.dc-tabs__item {
+    color: var(--nav-text-color) !important;
+    font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+
+    span,
+    div,
+    p,
+    * {
+        color: var(--nav-text-color) !important;
+        font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 500 !important;
+    }
+
+    svg {
+        position: relative;
+        filter: drop-shadow(0 0 2px var(--nav-icon-glow));
+
+        &::before {
+            display: none;
+        }
+    }
+
+    svg,
+    svg *,
+    svg > path,
+    svg > g > path {
+        fill: var(--nav-icon-color) !important;
+        stroke: none !important;
+        filter: none !important;
+    }
+
+    &.dc-tabs__active {
+        color: var(--nav-active-text-color) !important;
+        font-weight: bold !important;
+        background: var(--nav-active-gradient) !important;
+
+        span,
+        div,
+        p,
+        * {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+        }
+
+        svg,
+        svg *,
+        svg > path,
+        svg > g > path {
+            fill: var(--nav-active-text-color) !important;
+        }
+    }
+}
+
+// Override any theme-based colors
+body.theme--light .dc-tabs__item,
+body.theme--dark .dc-tabs__item {
+    color: var(--nav-text-color) !important;
+
+    span,
+    div,
+    p,
+    * {
+        color: var(--nav-text-color) !important;
+        font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 500 !important;
+    }
+
+    svg,
+    svg *,
+    svg > path,
+    svg > g > path {
+        fill: var(--nav-icon-color) !important;
+        stroke: none !important;
+        filter: none !important;
+    }
+
+    &.dc-tabs__active {
+        color: var(--nav-active-text-color) !important;
+        font-weight: bold !important;
+        background: var(--nav-active-gradient) !important;
+
+        span,
+        div,
+        p,
+        * {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+        }
+
+        svg,
+        svg *,
+        svg > path,
+        svg > g > path {
+            fill: var(--nav-active-text-color) !important;
+        }
+    }
+}
+
+
+// elitetrader embedded mode: this page is only the bot builder, so the tab strip goes.
+.main--embedded .dc-tabs__list {
+    display: none !important;
+}
+
+// Embedded mode has no header or footer, so the page fills the whole iframe
+// instead of leaving the header's 4rem empty at the bottom.
+.main.main--embedded {
+    height: 100vh;
+    height: 100dvh;
+
+    @include mobile-or-tablet-screen {
+        height: 100vh;
+        height: 100dvh;
+    }
+}

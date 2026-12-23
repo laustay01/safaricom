@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="robots" content="noindex" />
+        <title>Bot Builder</title>
+        <style>
+            /* The app sizes everything in rem against a 10px root (as on the stand-alone site). */
+            :root {
+                font-size: 62.5%;
+            }
+            /* The theme paints the page yellow behind the footer; with no footer in elitetrader,
+               match the white workspace instead of leaving a yellow strip at the bottom. */
+            html.dbot-embedded body {
+                background-color: #fff !important;
+            }
+        </style>
+        <!--
+            Page shell for the bot builder built into elitetrader (served at /dbot/).
+            Deliberately left out from the stand-alone site's page: its service worker
+            (it would take over caching for all of elitetrader), LiveChat (elitetrader has its
+            own), SEO data, and the right-click / dev-tools blocker (it breaks Blockly's
+            block menu).
+        -->
+    <script defer src="/dbot/static/js/lib-react.d636979e.js"></script><script defer src="/dbot/static/js/lib-router.e79bf918.js"></script><script defer src="/dbot/static/js/813.d784a91d.js"></script><script defer src="/dbot/static/js/index.ffa415da.js"></script><link href="/dbot/static/css/813.abf03c34.css" rel="stylesheet"><link href="/dbot/static/css/index.a780a128.css" rel="stylesheet"></head>
+    <body class="body theme theme--light">
+        <div id="modal_root"></div>
+        <div id="popup_root"></div>
+        <div id="root"></div>
+    </body>
+</html>

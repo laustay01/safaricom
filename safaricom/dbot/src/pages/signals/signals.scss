@@ -1,0 +1,1060 @@
+// VIP Signal Scanner: dark matte with gold accents
+
+$bg: #0f1526;
+$card: #182036;
+$card-2: #1f2942;
+$line: #2e3a5a;
+$ink: #e4e9f5;
+$muted: #9aa6c4;
+$accent: #3557d6;
+
+$gold: #e9c048;
+$teal: #22b3a3;
+$blue: #4a8af4;
+$green: #2fb36f;
+$red: #e0524b;
+
+@keyframes vip-sweep {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes vip-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes vip-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes vip-ripple {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.vip {
+    min-height: 100%;
+    padding: 4px 4px 160px;
+    background: $bg;
+    color: $ink;
+    color-scheme: dark;
+    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: inherit;
+    }
+
+    h2,
+    h3,
+    p {
+        margin: 0;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+        outline: 2px solid $gold;
+        outline-offset: 2px;
+    }
+
+    select,
+    input {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid $line;
+        border-radius: 8px;
+        background: $card-2;
+        color: $ink;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    option {
+        background: $card-2;
+        color: $ink;
+    }
+
+    // Grade colours used by badges, blips and card borders
+    .grade-ap {
+        --grade: #{$gold};
+        --grade-ink: #241c05;
+    }
+    .grade-a {
+        --grade: #{$teal};
+        --grade-ink: #06201d;
+    }
+    .grade-b {
+        --grade: #{$blue};
+        --grade-ink: #071631;
+    }
+
+    // ---------------------------------------------------------------
+    // Hero
+    // ---------------------------------------------------------------
+    .vip-hero {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            'radar text'
+            'radar stats';
+        gap: 14px 24px;
+        align-items: center;
+        padding: 20px;
+        margin-bottom: 14px;
+        background: $card;
+        border: 1px solid $line;
+        border-top: 3px solid $gold;
+        border-radius: 14px;
+
+        &__text {
+            grid-area: text;
+
+            h2 {
+                margin-top: 6px;
+                font-size: clamp(1.4rem, 3vw, 2rem);
+                font-weight: 800;
+                letter-spacing: -0.01em;
+            }
+
+            p {
+                max-width: 62ch;
+                margin-top: 6px;
+                color: $muted;
+                font-size: 0.92rem;
+                line-height: 1.5;
+            }
+        }
+
+        &__badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: $gold;
+            color: #241c05;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+        }
+    }
+
+    .vip-radar {
+        grid-area: radar;
+        position: relative;
+        width: 150px;
+        height: 150px;
+        overflow: hidden;
+        border-radius: 50%;
+        background: $card-2;
+        border: 1px solid $line;
+
+        &__ring {
+            position: absolute;
+            border: 1px solid rgba($gold, 0.25);
+            border-radius: 50%;
+
+            &--1 {
+                inset: 15%;
+            }
+            &--2 {
+                inset: 32%;
+            }
+            &--3 {
+                inset: 47%;
+                background: $gold;
+                border: 0;
+            }
+        }
+
+        &__sweep {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba($gold, 0.35), rgba($gold, 0) 70deg, transparent 360deg);
+            animation: vip-sweep 3s linear infinite;
+        }
+
+        &__blip {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            margin: -4.5px 0 0 -4.5px;
+            border-radius: 50%;
+            background: var(--grade);
+            animation: vip-blink 1.6s ease-in-out infinite;
+        }
+    }
+
+    .vip-stats {
+        grid-area: stats;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .vip-stat {
+        padding: 10px 12px;
+        background: $card-2;
+        border: 1px solid $line;
+        border-radius: 10px;
+
+        span {
+            display: block;
+            font-size: 0.78rem;
+            color: $muted;
+        }
+
+        strong {
+            display: block;
+            margin-top: 2px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        small {
+            font-size: 0.72rem;
+            color: $muted;
+        }
+
+        &--gold strong {
+            color: $gold;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Top signal banner
+    // ---------------------------------------------------------------
+    .vip-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+        width: 100%;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        background: $card;
+        border: 1px solid $gold;
+        border-radius: 12px;
+        color: $ink;
+        text-align: left;
+        cursor: pointer;
+        animation: vip-pop 0.3s ease both;
+
+        &:disabled {
+            cursor: default;
+        }
+
+        &:not(:disabled):hover {
+            background: $card-2;
+        }
+
+        &__label {
+            font-size: 0.8rem;
+            color: $muted;
+        }
+
+        &__pick {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: $gold;
+        }
+
+        &__market {
+            font-weight: 700;
+        }
+
+        &__score {
+            padding: 2px 10px;
+            border: 1px solid $line;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: $muted;
+        }
+
+        &__cta {
+            margin-left: auto;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: $gold;
+            color: #241c05;
+            font-weight: 800;
+        }
+    }
+
+    .vip-grade {
+        display: inline-grid;
+        place-items: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 8px;
+        border-radius: 10px;
+        background: var(--grade);
+        color: var(--grade-ink);
+        font-size: 1.05rem;
+        font-weight: 900;
+
+        &--sm {
+            min-width: 34px;
+            height: 26px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Controls
+    // ---------------------------------------------------------------
+    .vip-controls {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        margin-bottom: 14px;
+        background: $card;
+        border: 1px solid $line;
+        border-radius: 12px;
+
+        &__row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 10px;
+        }
+    }
+
+    .vip-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        button {
+            padding: 8px 14px;
+            border: 1px solid $line;
+            border-radius: 999px;
+            background: $card-2;
+            color: $muted;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                color: $ink;
+            }
+
+            &.is-active {
+                background: $gold;
+                border-color: $gold;
+                color: #241c05;
+            }
+        }
+    }
+
+    .vip-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1 1 170px;
+        min-width: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: $muted;
+
+        &--small {
+            flex: 0 1 110px;
+        }
+    }
+
+    .vip-sound {
+        height: 42px;
+        padding: 0 14px;
+        border: 1px solid $line;
+        border-radius: 8px;
+        background: $card-2;
+        color: $muted;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &.is-on {
+            border-color: $gold;
+            color: $gold;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Signal cards
+    // ---------------------------------------------------------------
+    .vip-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .vip-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+        background: $card;
+        border: 1px solid $line;
+        border-left: 4px solid var(--grade);
+        border-radius: 12px;
+        animation: vip-pop 0.3s ease both;
+
+        &__head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        &__title {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+
+            strong {
+                overflow: hidden;
+                font-size: 1rem;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            span {
+                font-size: 0.8rem;
+                color: $muted;
+            }
+        }
+
+        &__age {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: $muted;
+            white-space: nowrap;
+        }
+
+        &__pick {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: $card-2;
+            border-radius: 10px;
+
+            strong {
+                font-size: 1.7rem;
+                font-weight: 900;
+                color: var(--grade);
+            }
+        }
+
+        &__pick-label {
+            font-size: 0.8rem;
+            color: $muted;
+        }
+    }
+
+    .vip-meter {
+        &__head {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            color: $muted;
+
+            strong {
+                color: $ink;
+            }
+        }
+
+        &__track {
+            height: 8px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: $card-2;
+
+            i {
+                display: block;
+                height: 100%;
+                background: var(--grade);
+                transition: width 0.5s ease;
+            }
+        }
+    }
+
+    .vip-windows {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .vip-window {
+        padding: 8px;
+        background: $card-2;
+        border: 1px solid $line;
+        border-radius: 8px;
+        text-align: center;
+
+        span {
+            display: block;
+            font-size: 0.72rem;
+            color: $muted;
+        }
+
+        strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        small {
+            display: block;
+            font-size: 0.66rem;
+            color: $green;
+            font-weight: 700;
+        }
+    }
+
+    .vip-recent {
+        &__label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.75rem;
+            color: $muted;
+        }
+
+        &__row {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 4px;
+        }
+    }
+
+    .vip-dot {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 800;
+
+        &.is-win {
+            background: $green;
+            color: #0b1f14;
+        }
+
+        &.is-loss {
+            background: $red;
+            color: #fff3f2;
+        }
+
+        &:last-child {
+            outline: 2px solid $gold;
+            outline-offset: 1px;
+        }
+    }
+
+    .vip-actions {
+        display: flex;
+        gap: 8px;
+
+        .vip-trade {
+            flex: 1 1 auto;
+        }
+    }
+
+    .vip-setup {
+        min-height: 46px;
+        padding: 10px 16px;
+        border: 1px solid $line;
+        border-radius: 8px;
+        background: $card-2;
+        color: $ink;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--grade);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Signal alerts
+    // ---------------------------------------------------------------
+    .vip-toasts {
+        position: fixed;
+        top: 76px;
+        right: 12px;
+        z-index: 1050;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: min(300px, calc(100vw - 24px));
+        pointer-events: none;
+    }
+
+    // One compact row: grade · pick and market · Buy · settings · close
+    .vip-toast {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 6px 6px 8px;
+        background: $card;
+        border: 1px solid $line;
+        border-left: 3px solid var(--grade);
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        pointer-events: auto;
+        animation: vip-pop 0.25s ease both;
+
+        .vip-grade {
+            min-width: 28px;
+            height: 24px;
+            padding: 0 5px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+        }
+
+        &__text {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-width: 0;
+            line-height: 1.2;
+
+            strong,
+            span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            strong {
+                font-size: 0.85rem;
+            }
+
+            span {
+                font-size: 0.7rem;
+                color: $muted;
+            }
+        }
+
+        &__actions {
+            display: flex;
+            flex: 0 0 auto;
+            gap: 4px;
+
+            button {
+                height: 28px;
+                border-radius: 6px;
+                font-size: 0.75rem;
+                font-weight: 800;
+                cursor: pointer;
+            }
+        }
+
+        &__buy {
+            padding: 0 10px;
+            border: 0;
+            background: var(--grade);
+            color: var(--grade-ink);
+        }
+
+        &__setup {
+            width: 28px;
+            padding: 0;
+            border: 1px solid $line;
+            background: $card-2;
+            color: $ink;
+        }
+
+        &__close {
+            flex: 0 0 auto;
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: $muted;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+
+            &:hover {
+                background: $card-2;
+                color: $ink;
+            }
+        }
+    }
+
+    .vip-trade {
+        min-height: 46px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--grade);
+        color: var(--grade-ink);
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+
+        &:hover {
+            filter: brightness(1.08);
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Empty state
+    // ---------------------------------------------------------------
+    .vip-empty {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 40px 16px;
+        margin-bottom: 14px;
+        background: $card;
+        border: 1px dashed $line;
+        border-radius: 12px;
+        text-align: center;
+
+        &__pulse {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            margin-bottom: 8px;
+            border-radius: 50%;
+            background: $gold;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border: 2px solid $gold;
+                border-radius: 50%;
+                animation: vip-ripple 1.6s ease-out infinite;
+            }
+        }
+
+        p {
+            max-width: 46ch;
+            color: $muted;
+            font-size: 0.9rem;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Signal log
+    // ---------------------------------------------------------------
+    .vip-log {
+        padding: 16px;
+        margin-bottom: 14px;
+        background: $card;
+        border: 1px solid $line;
+        border-radius: 12px;
+
+        &__head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px 12px;
+            margin-bottom: 12px;
+
+            h3 {
+                font-size: 1.15rem;
+            }
+
+            span {
+                font-size: 0.82rem;
+                color: $muted;
+            }
+        }
+
+        &__scroll {
+            overflow-x: auto;
+        }
+
+        &__empty {
+            color: $muted;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th {
+            padding: 8px 10px;
+            border-bottom: 1px solid $line;
+            color: $muted;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid $card-2;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            animation: vip-pop 0.3s ease both;
+        }
+    }
+
+    .vip-result {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+
+        &.is-win {
+            background: $green;
+            color: #0b1f14;
+        }
+
+        &.is-loss {
+            background: $red;
+            color: #fff3f2;
+        }
+
+        &.is-wait {
+            background: $card-2;
+            color: $muted;
+        }
+    }
+
+    .vip-note {
+        padding: 0 4px;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: $muted;
+    }
+
+    // ---------------------------------------------------------------
+    // Page layout: fill the whole width
+    // ---------------------------------------------------------------
+    .vip-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+    }
+
+    .vip-main {
+        min-width: 0;
+    }
+
+    .vip-side {
+        min-width: 0;
+    }
+
+    // Large screens: hero in one row, cards on the left, log docked on the right
+    @media (min-width: 1280px) {
+        .vip-hero {
+            grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr);
+            grid-template-areas: 'radar text stats';
+        }
+
+        .vip-controls {
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: end;
+        }
+
+        .vip-controls__row {
+            justify-content: flex-end;
+        }
+
+        .vip-body {
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 0.38fr);
+        }
+
+        .vip-side {
+            position: sticky;
+            top: 8px;
+        }
+
+        .vip-log {
+            margin-bottom: 0;
+
+            table {
+                min-width: 0;
+            }
+
+            td {
+                white-space: normal;
+            }
+        }
+
+        .vip-log__scroll {
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .vip-grid {
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        }
+    }
+
+    @media (min-width: 1800px) {
+        .vip-grid {
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        }
+
+        .vip-body {
+            grid-template-columns: minmax(0, 1fr) 460px;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Tablets and phones
+    // ---------------------------------------------------------------
+    @media (max-width: 860px) {
+        .vip-hero {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                'radar'
+                'text'
+                'stats';
+            justify-items: center;
+            text-align: center;
+
+            &__text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .vip-stats {
+            width: 100%;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        padding: 2px 2px 160px;
+
+        .vip-toasts {
+            top: 60px;
+            right: 8px;
+            width: min(280px, calc(100vw - 16px));
+        }
+
+        .vip-hero {
+            padding: 16px 12px;
+        }
+
+        .vip-radar {
+            width: 120px;
+            height: 120px;
+        }
+
+        .vip-stat strong {
+            font-size: 1.25rem;
+        }
+
+        .vip-top {
+            padding: 12px;
+
+            &__cta {
+                width: 100%;
+                margin-left: 0;
+                text-align: center;
+            }
+        }
+
+        .vip-chips {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            button:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .vip-controls__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .vip-field {
+            flex: none;
+        }
+
+        .vip-sound {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        .vip-card {
+            padding: 12px;
+
+            &__pick strong {
+                font-size: 1.4rem;
+            }
+        }
+
+        .vip-window {
+            padding: 6px 4px;
+
+            strong {
+                font-size: 0.95rem;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+// The Analysis Tools page around this scanner: let it use the full width
+.analysis-tools .analysis-tools__content {
+    width: 100%;
+    max-width: none;
+}

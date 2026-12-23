@@ -1,0 +1,211 @@
+// =====================================================================
+//  App loader — boot screen
+//  elitetrader.site theme: midnight indigo background (no image) with a
+//  violet glow behind the card and cyan highlights. The card is clear glass.
+//  Same palette as the landing page (--landing-* tokens) and the tab strip.
+// =====================================================================
+
+// Palette (change these to re-theme the loader)
+$accent: #8b5cf6; // violet (dots, start of the progress bar)
+$accent-light: #22d3ee; // cyan highlight (end of the progress bar)
+$ink: #0d0b26; // midnight indigo background, matches --landing-bg
+$ink-top: #16133a;
+$ink-bottom: #070618;
+$glow: rgba(124, 58, 237, 0.35); // violet
+$glow-2: rgba(34, 211, 238, 0.12); // cyan
+$edge: rgba(196, 181, 253, 0.3); // light violet card edge
+$soft-text: rgba(221, 214, 254, 0.9);
+$font: 'IBM Plex Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+@keyframes ts-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ts-card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ts-dot {
+    0%, 80%, 100% { opacity: 0.45; transform: scale(0.9); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ts-message-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ts-glint {
+    from { left: -30%; }
+    to { left: 110%; }
+}
+
+// ---------------------------------------------------------------------
+//  Root
+// ---------------------------------------------------------------------
+.georgetown-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow: hidden;
+    background-color: $ink;
+    background-image:
+        radial-gradient(ellipse 70% 55% at 50% 40%, $glow, transparent 70%),
+        radial-gradient(ellipse 45% 35% at 85% 10%, $glow-2, transparent 70%),
+        linear-gradient(180deg, $ink-top 0%, $ink 55%, $ink-bottom 100%);
+    font-family: $font;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+
+    animation: ts-fade-in 0.4s ease-out both;
+    transition: opacity 0.4s ease;
+
+    &.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+// ---------------------------------------------------------------------
+//  Card (clear glass — light tint, edge + highlight only)
+// ---------------------------------------------------------------------
+.ts-loader__card {
+    position: relative;
+    z-index: 1;
+    width: min(560px, 100%);
+    padding: 24px 24px 22px;
+    border-radius: 18px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px solid $edge;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 24px 60px rgba(4, 2, 18, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    animation: ts-card-in 0.5s $ease both;
+    cursor: default;
+
+    // Phones: a little narrower than the screen
+    @media (max-width: 767px) {
+        width: min(440px, 100%);
+        padding: 20px 18px 18px;
+    }
+
+    // Landscape phones (short screens): compact so it never overflows
+    @media (max-height: 480px) {
+        width: min(480px, 100%);
+        padding: 14px 18px 12px;
+
+        .ts-loader__title { font-size: 24px; }
+        .ts-loader__dots { margin-top: 8px; }
+        .ts-loader__message { margin-top: 8px; }
+        .ts-loader__track { margin-top: 14px; }
+    }
+}
+
+.ts-loader__title {
+    margin: 0;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+}
+
+.ts-loader__tagline {
+    margin: 6px 0 0;
+    font-size: clamp(12px, 1.6vw, 15px);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: $soft-text;
+}
+
+.ts-loader__dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 14px;
+
+    span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: $accent;
+        animation: ts-dot 1.2s ease-in-out infinite;
+
+        &:nth-child(2) { animation-delay: 0.2s; }
+        &:nth-child(3) { animation-delay: 0.4s; }
+    }
+}
+
+.ts-loader__message {
+    margin: 14px 0 0;
+    min-height: 1.3em;
+    font-size: clamp(13px, 1.8vw, 15px);
+    font-weight: 600;
+    color: #f4f2ff;
+    animation: ts-message-in 0.3s ease both;
+}
+
+// ---------------------------------------------------------------------
+//  Progress
+// ---------------------------------------------------------------------
+.ts-loader__track {
+    position: relative;
+    height: 6px;
+    margin-top: 24px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(196, 181, 253, 0.2);
+}
+
+.ts-loader__fill {
+    position: relative;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $accent, $accent-light);
+    overflow: hidden;
+    transition: width 0.15s linear;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 30%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+        animation: ts-glint 1.6s linear infinite;
+    }
+}
+
+.ts-loader__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(221, 214, 254, 0.8);
+}
+
+.ts-loader__pct {
+    font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------------
+//  Reduced motion
+// ---------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+    .georgetown-loader,
+    .georgetown-loader *,
+    .georgetown-loader *::before,
+    .georgetown-loader *::after {
+        animation: none !important;
+    }
+}

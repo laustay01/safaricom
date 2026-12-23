@@ -1,0 +1,795 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-rise: var(--rise);
+  --color-rise-foreground: var(--rise-foreground);
+  --color-fall: var(--fall);
+  --color-fall-foreground: var(--fall-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-surface: var(--chart-surface);
+  --color-chart-ink: var(--chart-ink);
+  --color-chart-muted: var(--chart-muted);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-grid-strong: var(--chart-grid-strong);
+  --color-chart-ma-fast: var(--chart-ma-fast);
+  --color-chart-ma-slow: var(--chart-ma-slow);
+  --color-chart-signal-buy: var(--chart-signal-buy);
+  --color-chart-signal-sell: var(--chart-signal-sell);
+  --color-chart-side: var(--chart-side);
+  --color-chart-control: var(--chart-control);
+  --color-chart-accent: var(--chart-accent);
+  --color-chart-buy: var(--chart-buy);
+  --color-chart-sell: var(--chart-sell);
+  --color-differs-glass: var(--differs-glass);
+  --color-differs-field: var(--differs-field);
+  --color-differs-ink: var(--differs-ink);
+  --color-differs-muted: var(--differs-muted);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Electric Obsidian Pulse — deep ink surfaces with indigo, cyan and emerald instruments. */
+  --background: oklch(0.09 0.018 285);
+  --foreground: oklch(0.95 0.018 255);
+  --card: oklch(0.135 0.025 278);
+  --card-foreground: oklch(0.95 0.018 255);
+  --popover: oklch(0.12 0.024 280);
+  --popover-foreground: oklch(0.95 0.018 255);
+  --primary: oklch(0.65 0.22 284);
+  --primary-foreground: oklch(0.99 0.004 255);
+  --secondary: oklch(0.19 0.035 268);
+  --secondary-foreground: oklch(0.93 0.022 255);
+  --muted: oklch(0.18 0.025 275);
+  --muted-foreground: oklch(0.7 0.035 258);
+  --accent: oklch(0.24 0.06 276);
+  --accent-foreground: oklch(0.96 0.018 252);
+  --destructive: oklch(0.63 0.22 24);
+  --destructive-foreground: oklch(0.99 0.004 255);
+  --border: oklch(0.27 0.045 275);
+  --input: oklch(0.22 0.04 274);
+  --ring: oklch(0.73 0.16 222);
+
+  /* Trading semantics — emerald profit, coral loss, cyan information. */
+  --rise: oklch(0.73 0.18 162);
+  --rise-foreground: oklch(1 0 0);
+  --fall: oklch(0.65 0.22 24);
+  --fall-foreground: oklch(1 0 0);
+  --warning: oklch(0.8 0.17 83);
+  --warning-foreground: oklch(0.14 0.025 75);
+  --info: oklch(0.76 0.15 218);
+  --info-foreground: oklch(0.1 0.025 240);
+
+  --chart-1: oklch(0.68 0.22 284);
+  --chart-2: oklch(0.76 0.15 218);
+  --chart-3: oklch(0.73 0.18 162);
+  --chart-4: oklch(0.8 0.17 83);
+  --chart-5: oklch(0.65 0.22 24);
+  --chart-surface: oklch(0.995 0.002 250);
+  --chart-ink: oklch(0.12 0.01 260);
+  --chart-muted: oklch(0.48 0.02 255);
+  --chart-grid: oklch(0.91 0.008 250);
+  --chart-grid-strong: oklch(0.84 0.012 250);
+  --chart-rise: oklch(0.7 0.17 166);
+  --chart-fall: oklch(0.58 0.23 18);
+  --chart-crosshair: oklch(0.36 0.015 255 / 0.55);
+  --chart-ma-fast: oklch(0.67 0.18 55);
+  --chart-ma-slow: oklch(0.76 0.17 83);
+  --chart-signal-buy: oklch(0.68 0.2 150);
+  --chart-signal-sell: oklch(0.64 0.22 22);
+  --chart-side: oklch(0.98 0.008 235);
+  --chart-control: oklch(0.94 0.012 240);
+  --chart-accent: oklch(0.65 0.15 220);
+  --chart-buy: oklch(0.58 0.16 153);
+  --chart-sell: oklch(0.58 0.23 25);
+  --differs-glass: oklch(0.07 0.018 255 / 0.72);
+  --differs-field: oklch(0.11 0.025 250 / 0.82);
+  --differs-ink: oklch(0.98 0.008 95);
+  --differs-muted: oklch(0.79 0.045 90);
+
+  --gradient-rise: linear-gradient(135deg, oklch(0.76 0.17 162), oklch(0.62 0.18 180));
+  --gradient-fall: linear-gradient(135deg, oklch(0.68 0.22 24), oklch(0.56 0.23 16));
+  --gradient-panel: linear-gradient(155deg, oklch(0.17 0.04 277), oklch(0.105 0.022 284));
+  --gradient-brand: linear-gradient(135deg, oklch(0.68 0.22 284), oklch(0.76 0.15 218));
+  --shadow-glow-rise: 0 0 28px -7px oklch(0.73 0.18 162 / 0.6);
+  --shadow-glow-fall: 0 0 28px -7px oklch(0.65 0.22 24 / 0.58);
+  --shadow-panel: 0 18px 48px -22px oklch(0.02 0.02 285 / 0.95);
+
+  --sidebar: oklch(0.105 0.022 282);
+  --sidebar-foreground: oklch(0.95 0.018 255);
+  --sidebar-primary: oklch(0.65 0.22 284);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.21 0.05 274);
+  --sidebar-accent-foreground: oklch(0.96 0.018 252);
+  --sidebar-border: oklch(0.27 0.045 275);
+  --sidebar-ring: oklch(0.73 0.16 222);
+}
+
+/* Light companion — cool porcelain with the same electric instrument colors. */
+.light {
+  --background: oklch(0.975 0.008 270);
+  --foreground: oklch(0.19 0.035 277);
+  --card: oklch(0.995 0.004 270);
+  --card-foreground: oklch(0.19 0.035 277);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0.035 277);
+  --primary: oklch(0.55 0.23 284);
+  --primary-foreground: oklch(0.99 0.004 255);
+  --secondary: oklch(0.93 0.025 270);
+  --secondary-foreground: oklch(0.24 0.055 278);
+  --muted: oklch(0.94 0.018 270);
+  --muted-foreground: oklch(0.47 0.04 267);
+  --accent: oklch(0.91 0.045 267);
+  --accent-foreground: oklch(0.25 0.07 279);
+  --destructive: oklch(0.59 0.22 24);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.86 0.035 271);
+  --input: oklch(0.89 0.03 270);
+  --ring: oklch(0.55 0.23 284);
+
+  --rise: oklch(0.56 0.17 162);
+  --rise-foreground: oklch(0.99 0 0);
+  --fall: oklch(0.58 0.22 25);
+  --fall-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.18 85);
+  --warning-foreground: oklch(0.18 0.02 264);
+  --info: oklch(0.58 0.17 220);
+  --info-foreground: oklch(0.99 0 0);
+
+
+  --chart-1: oklch(0.55 0.23 284);
+  --chart-2: oklch(0.58 0.17 220);
+  --chart-3: oklch(0.56 0.17 162);
+  --chart-4: oklch(0.68 0.17 84);
+  --chart-5: oklch(0.59 0.22 24);
+  --chart-surface: oklch(0.995 0.002 250);
+  --chart-ink: oklch(0.12 0.01 260);
+  --chart-muted: oklch(0.48 0.02 255);
+  --chart-grid: oklch(0.91 0.008 250);
+  --chart-grid-strong: oklch(0.84 0.012 250);
+  --chart-rise: oklch(0.7 0.17 166);
+  --chart-fall: oklch(0.58 0.23 18);
+  --chart-crosshair: oklch(0.36 0.015 255 / 0.55);
+  --chart-ma-fast: oklch(0.67 0.18 55);
+  --chart-ma-slow: oklch(0.76 0.17 83);
+  --chart-signal-buy: oklch(0.68 0.2 150);
+  --chart-signal-sell: oklch(0.64 0.22 22);
+  --chart-side: oklch(0.98 0.008 235);
+  --chart-control: oklch(0.94 0.012 240);
+  --chart-accent: oklch(0.65 0.15 220);
+  --chart-buy: oklch(0.58 0.16 153);
+  --chart-sell: oklch(0.58 0.23 25);
+  --differs-glass: oklch(0.07 0.018 255 / 0.72);
+  --differs-field: oklch(0.11 0.025 250 / 0.82);
+  --differs-ink: oklch(0.98 0.008 95);
+  --differs-muted: oklch(0.79 0.045 90);
+
+  --gradient-rise: linear-gradient(135deg, oklch(0.55 0.16 165), oklch(0.5 0.14 185));
+  --gradient-fall: linear-gradient(135deg, oklch(0.58 0.22 25), oklch(0.53 0.21 8));
+  --gradient-panel: linear-gradient(160deg, oklch(1 0 0), oklch(0.97 0.004 264));
+  --shadow-glow-rise: 0 0 24px -6px oklch(0.55 0.16 165 / 0.4);
+  --shadow-glow-fall: 0 0 24px -6px oklch(0.58 0.22 25 / 0.4);
+  --shadow-panel: 0 12px 40px -16px oklch(0 0 0 / 0.12);
+
+  --sidebar: oklch(0.96 0.014 270);
+  --sidebar-foreground: oklch(0.19 0.035 277);
+  --sidebar-primary: oklch(0.55 0.23 284);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.91 0.045 267);
+  --sidebar-accent-foreground: oklch(0.25 0.07 279);
+  --sidebar-border: oklch(0.86 0.035 271);
+  --sidebar-ring: oklch(0.55 0.23 284);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--primary) 3%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--info) 3%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes settle-arrow-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.9);
+  }
+}
+
+.settle-arrow {
+  animation: settle-arrow-pop 1.6s ease-out forwards;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+}
+
+/* ===== App loader animations ===== */
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes loader-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes loader-core-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-glow-rise);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px -4px oklch(1 0 0 / 0.7);
+  }
+}
+@keyframes loader-aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(6%, -4%) scale(1.15);
+    opacity: 1;
+  }
+}
+@keyframes loader-particle {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes loader-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.loader-orbit {
+  animation: loader-spin 14s linear infinite;
+}
+.loader-ring {
+  animation: loader-spin 22s linear infinite;
+}
+.loader-ring-rev {
+  animation: loader-spin-rev 16s linear infinite;
+}
+.loader-core {
+  animation: loader-core-pulse 2.2s ease-in-out infinite;
+}
+.loader-aurora {
+  animation: loader-aurora 6s ease-in-out infinite;
+}
+.loader-particle {
+  animation: loader-particle 5s ease-in-out infinite;
+}
+.loader-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(1 0 0 / 0.35),
+    transparent
+  );
+  width: 40%;
+  animation: loader-shimmer 1.4s ease-in-out infinite;
+}
+.loader-grid {
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Automated loader — HUD extras ===== */
+@keyframes loader-scan {
+  0% { transform: translateY(-110%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+@keyframes loader-radar {
+  to { transform: rotate(360deg); }
+}
+@keyframes loader-boot-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes loader-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+@keyframes loader-bar-pulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.loader-scan {
+  animation: loader-scan 3.2s ease-in-out infinite;
+}
+.loader-radar {
+  animation: loader-radar 3.5s linear infinite;
+}
+.loader-boot-in {
+  animation: loader-boot-in 0.35s ease-out both;
+}
+.loader-blink {
+  animation: loader-blink 1.1s ease-in-out infinite;
+}
+.loader-bar {
+  transform-origin: bottom center;
+  animation: loader-bar-pulse 1.1s ease-in-out infinite;
+}
+.loader-hex-grid {
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--color-primary) 0.5px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* ===== New Nebula Loader ===== */
+@keyframes nebula-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, -3%) scale(1.1); }
+}
+@keyframes nebula-ring-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes nebula-ring-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes nebula-core {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px oklch(1 0 0 / 0.8));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 40px oklch(0.6 0 0 / 0.9));
+  }
+}
+@keyframes nebula-tile-flip {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); }
+}
+@keyframes nebula-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.2); opacity: 0; }
+}
+@keyframes nebula-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.nebula-drift { animation: nebula-drift 8s ease-in-out infinite; }
+.nebula-ring { animation: nebula-ring-spin 12s linear infinite; }
+.nebula-ring-rev { animation: nebula-ring-spin-rev 18s linear infinite; }
+.nebula-core { animation: nebula-core 2.4s ease-in-out infinite; }
+.nebula-tile { animation: nebula-tile-flip 3.6s ease-in-out infinite; }
+.nebula-rise { animation: nebula-rise 4.2s ease-out infinite; }
+.nebula-caret { animation: nebula-caret 1s steps(1) infinite; }
+
+/* ===== Run Panel popup ===== */
+@keyframes run-popup-in {
+  0% {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes run-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.run-popup {
+  animation: run-popup-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.run-backdrop {
+  animation: run-backdrop-in 0.25s ease-out both;
+}
+@keyframes run-badge-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(1 0 0 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px oklch(1 0 0 / 0);
+  }
+}
+.run-badge-pulse {
+  animation: run-badge-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes notice-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.notice-slide-in {
+  animation: notice-slide-in 0.22s ease-out both;
+}
+
+/* ===== Differs bot — compact "Analyzing" bar in the Run panel ===== */
+.differs-ai-shade {
+  background:
+    linear-gradient(90deg, oklch(0.035 0.012 255 / 0.94) 0%, oklch(0.035 0.012 255 / 0.84) 43%, oklch(0.035 0.012 255 / 0.14) 70%, transparent 100%),
+    linear-gradient(180deg, oklch(0.08 0.03 85 / 0.2), transparent 34%, oklch(0.025 0.01 255 / 0.24));
+}
+
+.differs-ai {
+  box-shadow: 0 22px 60px -28px color-mix(in oklab, var(--warning) 65%, transparent);
+  min-height: 42rem;
+  background-color: oklch(0.035 0.012 255);
+}
+
+.differs-ai-robot {
+  object-fit: cover;
+  object-position: center right;
+  animation: differs-robot-drift 14s ease-in-out infinite alternate;
+  transform: scale(1.04);
+  transform-origin: center;
+}
+
+@keyframes differs-robot-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .differs-ai-robot {
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% top;
+  }
+
+  .differs-ai-shade {
+    background: linear-gradient(90deg, oklch(0.035 0.012 255 / 0.88) 0%, oklch(0.035 0.012 255 / 0.58) 68%, oklch(0.035 0.012 255 / 0.28) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .differs-ai-robot {
+    animation: none;
+    transform: none;
+  }
+}
+
+@keyframes differs-analyzer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes differs-analyzer-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes differs-dot-blink {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes bot-live-digit-in {
+  from { opacity: 0.2; transform: translateY(-3px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bot-live-digit {
+  animation: bot-live-digit-in 180ms ease-out both;
+}
+.differs-analyzer {
+  animation: differs-analyzer-in 0.22s ease-out both;
+  background: color-mix(in oklab, var(--info) 10%, var(--card));
+}
+.differs-analyzer-ping {
+  animation: differs-analyzer-ping 1.4s ease-out infinite;
+}
+.differs-analyzer-dots span {
+  animation: differs-dot-blink 1.2s ease-in-out infinite;
+}
+.differs-analyzer-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.differs-analyzer-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Aviator idle cruise: the plane always feels alive, gently bobbing while
+   it waits for the next round. */
+@keyframes aviator-cruise {
+  0% {
+    transform: translate(-50%, -50%) translateY(-4px) rotate(-20deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(4px) rotate(-16deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(-4px) rotate(-20deg);
+  }
+}
+.aviator-cruise {
+  animation: aviator-cruise 2.4s ease-in-out infinite;
+}
+
+/* Cinematic landing page and market loader. */
+.landing-scene {
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.2s ease, transform 6s ease;
+}
+
+.landing-scene-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.landing-hero-shade {
+  background:
+    linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 31%, color-mix(in oklab, var(--background) 56%, transparent) 64%, color-mix(in oklab, var(--background) 18%, transparent) 100%),
+    linear-gradient(0deg, var(--background) 0%, transparent 36%, color-mix(in oklab, var(--background) 18%, transparent) 100%);
+}
+
+.landing-market-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--info) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--info) 10%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(90deg, black, transparent 68%);
+}
+
+@keyframes loader-candle-rise {
+  from { transform: scaleY(0.08); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.loader-candle {
+  transform-origin: bottom;
+  animation: loader-candle-rise 620ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  box-shadow: 0 0 18px color-mix(in oklab, currentColor 28%, transparent);
+}
+
+/* App loader timeline, pure CSS so it starts at first paint (before
+   hydration) and always completes: 2.1s of progress, then a 0.3s fade-out.
+   Status text switches every quarter (525ms) of the progress. */
+@property --loader-pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes loader-pct { to { --loader-pct: 100; } }
+@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-exit { to { opacity: 0; visibility: hidden; } }
+@keyframes loader-status-on { to { visibility: visible; } }
+@keyframes loader-status-off { to { visibility: hidden; } }
+
+.app-loader {
+  animation: loader-exit 300ms ease-out 2.1s forwards;
+}
+
+.loader-pct {
+  counter-reset: loader-pct var(--loader-pct);
+  animation: loader-pct 2.1s linear forwards;
+}
+
+.loader-pct::after {
+  content: counter(loader-pct, decimal-leading-zero) "%";
+}
+
+.loader-bar {
+  transform-origin: left;
+  animation: loader-bar 2.1s linear forwards;
+}
+
+.loader-status { display: grid; }
+.loader-status > span { grid-area: 1 / 1; visibility: hidden; }
+/* step-start flips visibility the instant each switch begins; with a plain
+   1ms animation both the outgoing and incoming line count as visible for that
+   millisecond and can overlap for a frame. */
+.loader-status > span:nth-child(1) { visibility: visible; animation: loader-status-off 1ms step-start 525ms forwards; }
+.loader-status > span:nth-child(2) { animation: loader-status-on 1ms step-start 525ms forwards, loader-status-off 1ms step-start 1050ms forwards; }
+.loader-status > span:nth-child(3) { animation: loader-status-on 1ms step-start 1050ms forwards, loader-status-off 1ms step-start 1575ms forwards; }
+.loader-status > span:nth-child(4) { animation: loader-status-on 1ms step-start 1575ms forwards; }
+
+@keyframes market-scan {
+  0% { left: -4%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 104%; opacity: 0; }
+}
+
+@keyframes candle-live {
+  0%, 100% { transform: scaleY(0.55); filter: brightness(0.85); }
+  50% { transform: scaleY(1); filter: brightness(1.35); }
+}
+
+@keyframes connection-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+
+.loader-market-glow {
+  background: radial-gradient(circle at 50% 52%, color-mix(in oklab, var(--info) 20%, transparent), transparent 42%);
+}
+
+.loader-scan-line,
+.connection-scan {
+  left: -4%;
+  box-shadow: 0 0 18px color-mix(in oklab, var(--info) 70%, transparent);
+  animation: market-scan 1.8s ease-in-out infinite;
+}
+
+.connection-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, color-mix(in oklab, var(--primary) 14%, transparent), transparent 48%);
+}
+
+.connection-candle {
+  display: block;
+  transform-origin: bottom;
+  animation: candle-live 1.25s ease-in-out infinite;
+}
+
+.connection-candles-launch .connection-candle {
+  animation-duration: 0.88s;
+}
+
+.connection-dot {
+  animation: connection-dot 1s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .landing-scene {
+    object-fit: cover;
+    object-position: 62% center;
+    transform: scale(1.02);
+  }
+
+  .landing-scene-active {
+    transform: scale(1);
+  }
+
+  .landing-hero-content {
+    align-items: flex-end;
+    padding-top: 8rem;
+  }
+
+  .landing-hero-shade {
+    background:
+      linear-gradient(0deg, var(--background) 2%, color-mix(in oklab, var(--background) 88%, transparent) 40%, color-mix(in oklab, var(--background) 30%, transparent) 66%, color-mix(in oklab, var(--background) 30%, transparent) 100%),
+      linear-gradient(90deg, color-mix(in oklab, var(--background) 42%, transparent) 0%, color-mix(in oklab, var(--background) 20%, transparent) 60%, color-mix(in oklab, var(--background) 34%, transparent) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-candle,
+  .connection-candle,
+  .connection-dot,
+  .loader-scan-line,
+  .connection-scan { animation: none; }
+  .bot-live-digit { animation: none; }
+  .landing-scene { transition: none; transform: none; }
+}

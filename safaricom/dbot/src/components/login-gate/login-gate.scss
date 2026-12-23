@@ -1,0 +1,171 @@
+.login-gate {
+    --gate-bg: #0a1022;
+    --gate-card: #101a36;
+    --gate-border: rgba(77, 148, 255, 0.35);
+    --gate-accent: #4d94ff;
+    --gate-accent-2: #22d3ee;
+    --gate-text: #f2f5fb;
+    --gate-muted: #9fb0cf;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    padding: 32px 16px;
+    box-sizing: border-box;
+    background-color: var(--gate-bg);
+    background-image:
+        radial-gradient(ellipse at center, rgba(77, 148, 255, 0.12), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size:
+        100% 100%,
+        32px 32px,
+        32px 32px;
+    color: var(--gate-text);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+
+    &__card {
+        width: 100%;
+        max-width: 340px;
+        padding: 24px 22px;
+        box-sizing: border-box;
+        text-align: center;
+        background: var(--gate-card);
+        border: 1px solid var(--gate-border);
+        border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 12px;
+        border: 1px solid var(--gate-border);
+        border-radius: 50%;
+        color: var(--gate-accent);
+        box-shadow: 0 0 0 6px rgba(77, 148, 255, 0.06);
+
+        svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    &__eyebrow {
+        display: inline-block;
+        padding: 2px 10px;
+        border: 1px solid var(--gate-border);
+        border-radius: 999px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gate-accent);
+    }
+
+    &__title {
+        margin: 12px 0 6px;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--gate-text);
+    }
+
+    &__subtitle {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--gate-muted);
+    }
+
+    &__error {
+        margin: 0 0 16px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.4;
+        color: #ff444f;
+        background: rgba(255, 68, 79, 0.1);
+    }
+
+    &__login {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, var(--gate-accent), var(--gate-accent-2));
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+            transform 0.15s ease,
+            filter 0.15s ease;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        &:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+    }
+
+    &__signup {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: var(--gate-muted);
+
+        a {
+            color: var(--gate-accent-2);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gate-accent-2);
+        }
+    }
+
+    &__perks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--gate-accent-2);
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        span {
+            font-size: 11px;
+            color: var(--gate-muted);
+        }
+    }
+}
+
+// Used inside the tab labels, outside the .login-gate block
+.login-gate__lock-badge {
+    margin-left: 6px;
+    flex-shrink: 0;
+    color: #4d94ff;
+    vertical-align: middle;
+}

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkprodigit=self.webpackChunkprodigit||[]).push([["8039"],{20885:function(t,e,i){i.r(e),i.d(e,{default:()=>s});var r=i(85893);i(67294);var a=i(76659);let s=()=>(0,r.jsx)(a.Z,{src:"https://charts.deriv.com/deriv",title:"TradingView Charts",className:"tradingview-container"})}}]);

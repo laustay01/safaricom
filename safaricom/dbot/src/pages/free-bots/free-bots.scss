@@ -1,0 +1,404 @@
+// Free Bots - deep colour cards to match Automated Bots
+.free-bots {
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    background: var(--general-main-1, #f5f5f5);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+
+    &__container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-bottom: 60px;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+        padding-bottom: 60px;
+        margin-bottom: 40px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 18px;
+            padding: 0 4px 80px;
+            margin-bottom: 60px;
+        }
+    }
+
+    &__loading,
+    &__empty {
+        text-align: center;
+        padding: 60px 20px 100px;
+        margin-bottom: 40px;
+        color: #172554;
+        font-weight: 700;
+    }
+}
+
+.free-bot-card {
+    // Default colour (navy); cards rotate through the same four deep colours as Automated Bots
+    --fb: #1d4ed8;
+    --fb-deep: #172554;
+    --fb-glow: rgba(29, 78, 216, 0.45);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    padding: 22px 20px 20px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #ffffff;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+        linear-gradient(150deg, var(--fb-deep) 0%, var(--fb) 100%);
+    box-shadow: 0 8px 22px var(--fb-glow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    animation: fade-in-up 0.6s ease-out;
+    animation-fill-mode: both;
+
+    &:nth-child(4n + 1) {
+        --fb: #6d28d9;
+        --fb-deep: #2e1065;
+        --fb-glow: rgba(109, 40, 217, 0.45);
+    }
+    &:nth-child(4n + 2) {
+        --fb: #0f766e;
+        --fb-deep: #042f2e;
+        --fb-glow: rgba(15, 118, 110, 0.45);
+    }
+    &:nth-child(4n + 3) {
+        --fb: #c2410c;
+        --fb-deep: #431407;
+        --fb-glow: rgba(194, 65, 12, 0.45);
+    }
+    &:nth-child(4n + 4) {
+        --fb: #1d4ed8;
+        --fb-deep: #172554;
+        --fb-glow: rgba(29, 78, 216, 0.45);
+    }
+
+    &:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    &:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    &:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+    &:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+    &:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+    &:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+    &:nth-child(7) {
+        animation-delay: 0.7s;
+    }
+    &:nth-child(8) {
+        animation-delay: 0.8s;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px var(--fb-glow);
+    }
+
+    // Premium ribbon tag
+    &::before {
+        content: 'PREMIUM';
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        padding: 8px 16px;
+        border-radius: 0 20px 0 12px;
+        background: linear-gradient(135deg, #ffd700, #ffa500);
+        color: #1c1917;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        box-shadow: 0 2px 8px rgba(255, 215, 0, 0.35);
+    }
+
+    // Soft decorative circle in the corner
+    &::after {
+        content: '';
+        position: absolute;
+        right: -40px;
+        bottom: -40px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+        pointer-events: none;
+    }
+
+    &__header {
+        margin-top: 18px;
+        margin-bottom: 8px;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+
+        // Robot icon
+        &::before {
+            content: '\1F916';
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 20px;
+        }
+    }
+
+    &__rating {
+        display: flex;
+        justify-content: center;
+        gap: 3px;
+        margin-bottom: 10px;
+
+        .star {
+            color: #fde047;
+            font-size: 16px;
+            text-shadow: 0 0 6px rgba(253, 224, 71, 0.6);
+        }
+    }
+
+    &__description {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        min-height: 54px;
+        margin-bottom: 14px;
+        padding: 0 4px;
+        overflow: hidden;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: center;
+        text-overflow: ellipsis;
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    &__badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+
+        &--beginner {
+            background: rgba(74, 222, 128, 0.2);
+            color: #bbf7d0;
+            border: 1px solid rgba(74, 222, 128, 0.4);
+        }
+
+        &--intermediate {
+            background: rgba(253, 224, 71, 0.2);
+            color: #fef08a;
+            border: 1px solid rgba(253, 224, 71, 0.4);
+        }
+
+        &--advanced {
+            background: rgba(248, 113, 113, 0.22);
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, 0.45);
+        }
+
+        &--strategy {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    }
+
+    // Big white button in the card's deep colour; turns yellow on hover like Automated Bots
+    &__load-btn {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        min-height: 50px;
+        margin-top: auto;
+        padding: 14px 18px;
+        border: none !important;
+        border-radius: 14px;
+        background: #ffffff !important;
+        color: var(--fb-deep) !important;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #fde047 !important;
+            color: #1e1b4b !important;
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        &:focus-visible {
+            outline: 3px solid #fde047;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            background: rgba(255, 255, 255, 0.35) !important;
+            color: rgba(255, 255, 255, 0.75) !important;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+    }
+
+    // Skeleton loading animation for cards without XML
+    &.loading {
+        .free-bot-card__title,
+        .free-bot-card__description {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.1) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 6px;
+            color: transparent;
+        }
+    }
+}
+
+// Mobile optimizations
+@media (max-width: 768px) {
+    .free-bots {
+        height: calc(100vh - 60px);
+        padding: 16px 12px 120px;
+
+        &__container {
+            padding-bottom: 80px;
+        }
+
+        &__grid {
+            gap: 18px;
+            padding-bottom: 100px;
+            margin-bottom: 80px;
+        }
+
+        &__loading,
+        &__empty {
+            padding: 40px 16px 120px;
+            margin-bottom: 60px;
+        }
+    }
+
+    .free-bot-card {
+        min-height: 240px;
+        margin-bottom: 4px;
+        padding: 20px 16px 16px;
+
+        &__title {
+            font-size: 17px;
+        }
+
+        &__load-btn {
+            min-height: 48px;
+            padding: 13px 16px;
+            font-size: 14px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .free-bot-card {
+        animation: none;
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+// Animation for cards
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Skeleton loading animation
+@keyframes skeleton-loading {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* load button fix */
+.free-bot-card .free-bot-card__load-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #ffffff !important;
+    color: var(--fb-deep, #172554) !important;
+}
+.free-bot-card .free-bot-card__load-btn *,
+.free-bot-card .free-bot-card__load-btn span,
+.free-bot-card .free-bot-card__load-btn p {
+    color: inherit !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 800 !important;
+}
+.free-bot-card .free-bot-card__load-btn:hover:not(:disabled) {
+    background: #fde047 !important;
+    color: #1e1b4b !important;
+}
+.free-bot-card .free-bot-card__load-btn:disabled {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #475569 !important;
+}

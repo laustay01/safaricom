@@ -1,0 +1,23 @@
+# Roadmap
+- [x] Send one immediate detailed email for every completed Deriv login or account switch; suppress heartbeat duplicates.
+- [x] Enable ordinary clients to switch to and trade their actual Deriv demo account.
+- [x] Add durable overnight AI settings and run records.
+- [x] Add secure 9 PM Kenya scheduled execution: analyze Over 1 vs Differs, then place 100 × 0.35 on funded accounts, online or offline.
+- [x] Add admin controls and run status.
+- [x] Verify types, callback security, and source controls.
+- [x] Make account trades successive, reuse settled funds, and avoid unfundable orders.
+- [x] Add per-account trade results dashboard and remove commission and historical charts.
+- [x] Verify the updated admin panel and trading result flow.
+- [x] Refresh the full site with the Electric Obsidian Pulse color system and verify key screens.
+
+- [x] Replace the old landing page and loader with the futuristic robotic-trader reference direction and realistic 3D candlesticks.
+- [x] Add ten rotating cinematic landing scenes, distinct candlestick login loaders, clearer tab selections, and a lean admin layout.
+- [x] Fit every rotating trading scene clearly on small screens without stretching or severe cropping.
+- [x] Drive the Differs and Over 0 analysis animations from real Deriv tick prices and digits.
+- [x] Make AI scanner selections readable and add expanded signals, confidence filters, and live scan details.
+- [x] Replace TradingView with the REEF-style live candlestick chart, price/time axes, timeframes, pan, and zoom controls.
+- [x] Add exchange-timed minute candles and the reference-style AI moving-average signal chart.
+- [x] Match the supplied Glean trading terminal layout, chart controls, and order rail.
+- [x] Restyle AI scanner signals with the chart's arrows and colors.
+- [x] Plot auto trader and scanner trades as arrows on the AI Signals chart.
+- [ ] Live AI analysis + real trade confirmation — blocked: no signed-in trading account available to test.

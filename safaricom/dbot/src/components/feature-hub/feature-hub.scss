@@ -1,0 +1,101 @@
+.feature-hub {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000001;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease;
+    animation: feature-hub-bounce 1.6s ease-in-out infinite;
+    overflow: hidden; /* keep inner rotations within the pill */
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    &__icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    &__label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        text-transform: uppercase;
+        will-change: transform;
+        display: inline-block;
+        white-space: nowrap;
+        animation: feature-hub-slide 4s ease-in-out infinite;
+    }
+
+    &--blue {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    &--purple {
+        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    }
+
+    &--green {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    &--orange {
+        background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    }
+
+    &--open {
+        .feature-hub__icon {
+            font-size: 13px;
+        }
+    }
+}
+
+@keyframes feature-hub-bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes feature-hub-rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes feature-hub-slide {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-6px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+

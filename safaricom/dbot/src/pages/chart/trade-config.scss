@@ -1,0 +1,27 @@
+.trade-config { margin-bottom: 0.75rem; border: 1px solid var(--ma-line, #dfe3ea); border-radius: 10px; overflow: hidden; }
+.trade-config__head { display: flex; align-items: center; gap: 0.5rem; width: 100%; padding: 0.55rem 0.7rem; border: none; background: var(--ma-surface, #f3f5f9); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.trade-config__head h3 { margin: 0; font-size: 0.875rem; font-weight: 700; }
+.trade-config__account { margin-left: auto; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: #fff; }
+.trade-config__account.is-demo { background: var(--ma-even, #4a56d8); }
+.trade-config__account.is-real { background: var(--ma-fall, #d23c47); }
+.trade-config__chevron { width: 1rem; text-align: center; font-weight: 700; }
+.trade-config__body { display: grid; gap: 0.6rem; padding: 0.7rem; }
+.trade-config__types { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; }
+.trade-config__types button { padding: 0.4rem; border: 1px solid var(--ma-line, #dfe3ea); border-radius: 8px; background: transparent; color: var(--ma-muted, #677086); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.trade-config__types button.is-active { border-color: var(--ma-ink, #1b2230); background: var(--ma-ink, #1b2230); color: var(--ma-bg, #fff); font-weight: 600; }
+.trade-config__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 0.4rem; }
+.trade-config__fields label { display: grid; gap: 0.2rem; font-size: 0.75rem; color: var(--ma-muted, #677086); }
+.trade-config__fields input, .trade-config__fields select { width: 100%; padding: 0.4rem 0.45rem; border: 1px solid var(--ma-line, #dfe3ea); border-radius: 8px; background: var(--ma-bg, #fff); color: var(--ma-ink, #1b2230); font: inherit; font-variant-numeric: tabular-nums; }
+.trade-config__buy { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.trade-config__buy button { padding: 0.6rem 0.4rem; border: none; border-radius: 8px; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.trade-config__buy button.is-first { background: var(--ma-rise, #11885a); }
+.trade-config__buy button.is-second { background: var(--ma-fall, #d23c47); }
+.trade-config__buy button:disabled { cursor: default; opacity: 0.45; }
+.trade-config__buy button:focus-visible { outline: 2px solid var(--ma-ink, #1b2230); outline-offset: 2px; }
+.trade-config__hint, .trade-config__message { margin: 0; font-size: 0.75rem; color: var(--ma-muted, #677086); }
+.trade-config__message { color: var(--ma-fall, #d23c47); }
+.trade-config__trades { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.trade-config__trades li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem; padding: 0.35rem 0.5rem; border-radius: 6px; background: var(--ma-surface, #f3f5f9); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.trade-config__trades li small { flex-basis: 100%; color: var(--ma-muted, #677086); }
+.trade-config__trades li.is-won span:last-of-type { color: var(--ma-rise, #11885a); font-weight: 700; }
+.trade-config__trades li.is-lost span:last-of-type, .trade-config__trades li.is-error span:last-of-type { color: var(--ma-fall, #d23c47); font-weight: 700; }

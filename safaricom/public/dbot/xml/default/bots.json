@@ -1,0 +1,15 @@
+[
+    { "name": "elitetrader.sitePulse Alpha", "file": "traderkit-pulse-alpha.xml" },
+    { "name": "elitetrader.sitePulse Bravo", "file": "traderkit-pulse-bravo.xml" },
+    { "name": "elitetrader.sitePulse Charlie", "file": "traderkit-pulse-charlie.xml" },
+    { "name": "elitetrader.sitePulse Delta", "file": "traderkit-pulse-delta.xml" },
+    { "name": "elitetrader.sitePulse Echo", "file": "traderkit-pulse-echo.xml" },
+    { "name": "elitetrader.sitePulse Foxtrot", "file": "traderkit-pulse-foxtrot.xml" },
+    {
+        "name": "elitetrader.sitePulse Gamma",
+        "file": "traderkit-pulse-gamma.xml"
+    },
+    { "name": "elitetrader.sitePulse Hotel", "file": "traderkit-pulse-hotel.xml" },
+    { "name": "elitetrader.sitePulse India", "file": "traderkit-pulse-india.xml" },
+    { "name": "elitetrader.sitePulse Juliet", "file": "traderkit-pulse-juliet.xml" }
+]

@@ -1,0 +1,126 @@
+.feature-hub-youtube__icon {
+    position: fixed;
+    right: 24px;
+    bottom: 108px; // between AI (higher) and live chat (lower)
+    z-index: 1000000;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.feature-hub-youtube__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000002;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.feature-hub-youtube__popup {
+    width: min(1100px, 95vw);
+    height: min(760px, 90vh);
+    background: #111827;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-hub-youtube__header {
+    height: 48px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    background: #0b1220;
+
+    h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    button {
+        border: none;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+    }
+}
+
+.feature-hub-youtube__body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+}
+
+.feature-hub-youtube__player {
+    background: #000;
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+}
+
+.feature-hub-youtube__list {
+    overflow: auto;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0f172a;
+    padding: 8px;
+}
+
+.feature-hub-youtube__item {
+    width: 100%;
+    border: none;
+    text-align: left;
+    background: transparent;
+    color: #e5e7eb;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 6px;
+
+    img {
+        width: 96px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    span {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    &:hover,
+    &--active {
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.feature-hub-youtube__empty,
+.feature-hub-youtube__error {
+    color: #e5e7eb;
+    font-size: 12px;
+    padding: 10px;
+}
+

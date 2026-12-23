@@ -1,0 +1,97 @@
+.bot-result-modal {
+    width: min(32rem, calc(100vw - 3.2rem));
+    padding: 2.4rem 2rem 2rem;
+    border-radius: 1.4rem;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 1.6rem 4.8rem rgba(0, 0, 0, 0.35);
+    animation: bot-result-modal-pop 0.25s ease-out;
+
+    &__overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.6rem;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    // Take profit, stop loss and plain bot messages all share the blue theme
+    &--profit,
+    &--loss,
+    &--info {
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    &__icon {
+        font-size: 4rem;
+        line-height: 1;
+        margin-bottom: 0.8rem;
+    }
+
+    &__title {
+        margin: 0 0 0.6rem;
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    &__subtitle {
+        margin: 0 0 1.6rem;
+        font-size: 1.3rem;
+        line-height: 1.4;
+        opacity: 0.95;
+        word-break: break-word;
+    }
+
+    &__amount-box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 1.6rem;
+        padding: 1rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    &__amount-label {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.9;
+    }
+
+    &__amount {
+        font-size: 2.4rem;
+        font-weight: 800;
+    }
+
+    &__button {
+        width: 100%;
+        padding: 0.9rem;
+        border: 0;
+        border-radius: 0.8rem;
+        background: #fff;
+        color: #1e3a8a;
+        font-size: 1.4rem;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}
+
+@keyframes bot-result-modal-pop {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

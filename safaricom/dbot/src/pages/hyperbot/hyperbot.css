@@ -1,0 +1,889 @@
+/* XENON HYPERBOT - Over/Under Trading */
+/* Theme: midnight navy with a cyan → indigo "hyper" accent. Every rule is scoped to
+   .hyperbot-container so generic names (.control-group, .slider) don't leak into other bots. */
+
+.hyperbot-container {
+    --hb-bg: #070b17;
+    --hb-card: #0f1527;
+    --hb-surface: #151d33;
+    --hb-field: #0a1020;
+    --hb-border: #22304f;
+    --hb-border-hover: #31436b;
+    --hb-text: #e8edf7;
+    --hb-muted: #8a97b4;
+    --hb-accent: #22d3ee;
+    --hb-accent-2: #6366f1;
+    --hb-accent-soft: rgba(34, 211, 238, 0.14);
+    --hb-over: #10b981;
+    --hb-under: #f43f5e;
+    --hb-equal: #64748b;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 24px 24px 100px;
+    border-radius: 12px;
+    background:
+        radial-gradient(900px 420px at 100% -5%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(700px 380px at -5% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
+        var(--hb-bg);
+    color: var(--hb-text);
+    overflow-y: visible;
+}
+
+.hyperbot-container *,
+.hyperbot-container *::before,
+.hyperbot-container *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- header ---------- */
+
+.hyperbot-container .hyperbot-header {
+    margin-bottom: 20px;
+}
+
+.hyperbot-container .hyperbot-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: 18px;
+}
+
+.hyperbot-container .hyperbot-title h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    background: linear-gradient(90deg, var(--hb-accent), var(--hb-accent-2), var(--hb-accent));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hb-shimmer 4s linear infinite;
+}
+
+.hyperbot-container .hyperbot-title p {
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--hb-border);
+    border-radius: 999px;
+    background: var(--hb-surface);
+    color: var(--hb-muted);
+    font-size: 13px;
+}
+
+@keyframes hb-shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* ---------- controls bar ---------- */
+
+.hyperbot-container .hyperbot-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 16px 18px;
+    border: 1px solid var(--hb-border);
+    border-radius: 14px;
+    background: var(--hb-card);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hyperbot-container .control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hyperbot-container .control-group:last-child {
+    margin-left: auto;
+}
+
+.hyperbot-container .control-group label {
+    margin: 0;
+    color: var(--hb-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hyperbot-container .control-group select,
+.hyperbot-container .control-group input[type='number'] {
+    min-width: 150px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--hb-border);
+    border-radius: 10px;
+    background: var(--hb-field);
+    color: var(--hb-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 40px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hyperbot-container .control-group select:hover,
+.hyperbot-container .control-group input[type='number']:hover {
+    border-color: var(--hb-border-hover);
+}
+
+.hyperbot-container .control-group select:focus,
+.hyperbot-container .control-group input[type='number']:focus,
+.hyperbot-container .default-stake-input input:focus,
+.hyperbot-container .stake-input-box:focus {
+    outline: none;
+    border-color: var(--hb-accent);
+    box-shadow: 0 0 0 3px var(--hb-accent-soft);
+}
+
+.hyperbot-container select option {
+    background: var(--hb-card);
+    color: var(--hb-text);
+}
+
+.hyperbot-container .current-digit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: 56px;
+    padding: 0 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--hb-accent), var(--hb-accent-2));
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.hyperbot-container .current-digit-purple {
+    animation: hb-glow 2s ease-in-out infinite;
+}
+
+@keyframes hb-glow {
+    0%,
+    100% {
+        box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(34, 211, 238, 0.55);
+    }
+}
+
+/* ---------- over / under analysis ---------- */
+
+.hyperbot-container .over-under-analysis {
+    margin-bottom: 20px;
+}
+
+.hyperbot-container .ou-stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.hyperbot-container .ou-stat-card {
+    position: relative;
+    padding: 18px;
+    border: 1px solid var(--hb-border);
+    border-radius: 14px;
+    background: var(--hb-card);
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Colour stripe on the left edge */
+.hyperbot-container .ou-stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--hb-equal);
+}
+
+.hyperbot-container .ou-stat-under::before {
+    background: var(--hb-under);
+}
+
+.hyperbot-container .ou-stat-over::before {
+    background: var(--hb-over);
+}
+
+.hyperbot-container .ou-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.hyperbot-container .ou-stat-title {
+    margin-bottom: 8px;
+    color: var(--hb-equal);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.hyperbot-container .ou-stat-under .ou-stat-title {
+    color: var(--hb-under);
+}
+
+.hyperbot-container .ou-stat-over .ou-stat-title {
+    color: var(--hb-over);
+}
+
+.hyperbot-container .ou-stat-value {
+    margin-bottom: 10px;
+    color: var(--hb-text);
+    font-size: 28px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.hyperbot-container .ou-stat-pct {
+    color: var(--hb-muted);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hyperbot-container .ou-barline {
+    width: 100%;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--hb-field);
+    overflow: hidden;
+}
+
+.hyperbot-container .ou-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.hyperbot-container .ou-fill-under {
+    background: linear-gradient(90deg, #fb7185, var(--hb-under));
+}
+
+.hyperbot-container .ou-fill-equal {
+    background: linear-gradient(90deg, #94a3b8, var(--hb-equal));
+}
+
+.hyperbot-container .ou-fill-over {
+    background: linear-gradient(90deg, #34d399, var(--hb-over));
+}
+
+.hyperbot-container .ou-sequence {
+    padding: 16px 18px;
+    border: 1px solid var(--hb-border);
+    border-radius: 14px;
+    background: var(--hb-card);
+}
+
+.hyperbot-container .ou-sequence-header {
+    margin-bottom: 12px;
+    color: var(--hb-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hyperbot-container .ou-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hyperbot-container .ou-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    transition: transform 0.15s ease;
+}
+
+.hyperbot-container .ou-chip.under {
+    background: var(--hb-under);
+}
+
+.hyperbot-container .ou-chip.equal {
+    background: var(--hb-equal);
+}
+
+.hyperbot-container .ou-chip.over {
+    background: var(--hb-over);
+}
+
+.hyperbot-container .ou-chip:last-child {
+    outline: 2px solid var(--hb-accent);
+    outline-offset: 2px;
+}
+
+.hyperbot-container .ou-chip:hover {
+    transform: scale(1.1);
+}
+
+/* ---------- action buttons ---------- */
+
+.hyperbot-container .action-buttons-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.hyperbot-container .action-button,
+.hyperbot-container .trade-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hyperbot-container .action-button {
+    flex: 1;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.hyperbot-container .action-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.hyperbot-container .green-button {
+    border: 2px solid var(--hb-over);
+    color: var(--hb-over);
+}
+
+.hyperbot-container .green-button:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.12);
+    transform: translateY(-2px);
+}
+
+.hyperbot-container .red-button {
+    border: 2px solid var(--hb-under);
+    color: var(--hb-under);
+}
+
+.hyperbot-container .red-button:hover:not(:disabled) {
+    background: rgba(244, 63, 94, 0.12);
+    transform: translateY(-2px);
+}
+
+/* ---------- predictions ---------- */
+
+.hyperbot-container .predictions-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid var(--hb-border);
+    border-radius: 16px;
+    background: var(--hb-card);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.hyperbot-container .predictions-section h3 {
+    margin: 0 0 14px;
+    color: var(--hb-text);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.hyperbot-container .stake-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--hb-border);
+    border-left: 3px solid var(--hb-accent);
+    border-radius: 12px;
+    background: var(--hb-surface);
+}
+
+.hyperbot-container .toggle-container,
+.hyperbot-container .default-stake-input {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.hyperbot-container .toggle-label,
+.hyperbot-container .default-stake-input label {
+    margin-right: 12px;
+    color: var(--hb-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hyperbot-container .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.hyperbot-container .toggle-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.hyperbot-container .slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    background-color: var(--hb-border);
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.hyperbot-container .slider::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease;
+}
+
+.hyperbot-container .toggle-switch input:checked + .slider {
+    background: linear-gradient(90deg, var(--hb-accent), var(--hb-accent-2));
+}
+
+.hyperbot-container .toggle-switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+.hyperbot-container .toggle-switch input:focus-visible + .slider {
+    box-shadow: 0 0 0 3px var(--hb-accent-soft);
+}
+
+.hyperbot-container .toggle-switch input:disabled + .slider {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hyperbot-container .lock-entry-label {
+    color: var(--hb-under);
+}
+
+.hyperbot-container .lock-entry-switch input:checked + .lock-entry-slider {
+    background: var(--hb-under);
+}
+
+.hyperbot-container .default-stake-input input {
+    width: 80px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--hb-border);
+    border-radius: 8px;
+    background: var(--hb-field);
+    color: var(--hb-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Digit table */
+.hyperbot-container .predictions-table {
+    width: 100%;
+    margin-top: 14px;
+    border: 1px solid var(--hb-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    background: transparent;
+    table-layout: fixed;
+    overflow: hidden;
+}
+
+.hyperbot-container .prediction-row td,
+.hyperbot-container .stake-row td {
+    border-right: 1px solid var(--hb-border);
+    background: var(--hb-surface);
+    transition: background 0.2s ease;
+}
+
+.hyperbot-container .prediction-row td:last-child,
+.hyperbot-container .stake-row td:last-child {
+    border-right: none;
+}
+
+.hyperbot-container .prediction-cell {
+    position: relative;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--hb-border);
+    text-align: center;
+}
+
+.hyperbot-container .prediction-cell.selected,
+.hyperbot-container .stake-cell.selected {
+    background: rgba(34, 211, 238, 0.12);
+}
+
+.hyperbot-container .prediction-cell.disabled-digit {
+    background: var(--hb-field);
+    opacity: 0.45;
+}
+
+.hyperbot-container .prediction-cell:hover:not(.disabled-digit) {
+    background: rgba(34, 211, 238, 0.07);
+}
+
+.hyperbot-container .prediction-cell-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.hyperbot-container .stake-cell {
+    padding: 8px 4px;
+    text-align: center;
+}
+
+.hyperbot-container .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer;
+}
+
+.hyperbot-container .prediction-checkbox {
+    position: relative;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid var(--hb-border-hover);
+    border-radius: 6px;
+    background: var(--hb-field);
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.hyperbot-container .prediction-checkbox:checked {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--hb-accent), var(--hb-accent-2));
+}
+
+.hyperbot-container .prediction-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.hyperbot-container .prediction-checkbox:hover:not(:disabled),
+.hyperbot-container .prediction-checkbox:focus-visible {
+    border-color: var(--hb-accent);
+    box-shadow: 0 0 0 3px var(--hb-accent-soft);
+}
+
+.hyperbot-container .prediction-checkbox:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hyperbot-container .prediction-number {
+    margin: 0;
+    color: var(--hb-text);
+    font-size: 26px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.hyperbot-container .prediction-type-badge {
+    position: absolute;
+    top: -6px;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--hb-accent-2);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.hyperbot-container .stake-input-box {
+    width: 100%;
+    max-width: 100%;
+    height: 36px;
+    padding: 0 6px;
+    border: 1px solid var(--hb-border);
+    border-radius: 8px;
+    background: var(--hb-field);
+    color: var(--hb-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hyperbot-container .stake-input-box:disabled {
+    color: var(--hb-muted);
+    background: transparent;
+    cursor: not-allowed;
+}
+
+/* Old card layout, kept hidden */
+.hyperbot-container .predictions-grid {
+    display: none;
+}
+
+.hyperbot-container .predictions-footer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hb-border);
+    text-align: center;
+}
+
+.hyperbot-container .predictions-footer p {
+    margin: 4px 0;
+    color: var(--hb-text);
+    font-size: 15px;
+}
+
+.hyperbot-container .total-stake {
+    color: var(--hb-accent);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.hyperbot-container .footer-hint {
+    color: var(--hb-muted) !important;
+    font-size: 13px !important;
+}
+
+/* ---------- trade buttons ---------- */
+
+.hyperbot-container .trading-controls {
+    display: flex;
+    gap: 14px;
+    margin: 20px 0 30px;
+}
+
+.hyperbot-container .trade-button {
+    flex: 1;
+    min-height: 56px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.hyperbot-container .trade-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.hyperbot-container .trade-button:focus-visible {
+    outline: 2px solid var(--hb-accent);
+    outline-offset: 3px;
+}
+
+.hyperbot-container .trade-once {
+    border: 2px solid var(--hb-accent);
+    background: transparent;
+    color: var(--hb-accent);
+}
+
+.hyperbot-container .trade-once:hover:not(:disabled) {
+    background: var(--hb-accent-soft);
+    transform: translateY(-2px);
+}
+
+.hyperbot-container .auto-trade {
+    background: linear-gradient(90deg, var(--hb-accent), var(--hb-accent-2));
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.hyperbot-container .auto-trade:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5);
+}
+
+.hyperbot-container .stop-auto {
+    background: linear-gradient(90deg, #fb7185, #e11d48);
+    color: #fff;
+}
+
+.hyperbot-container .stop-auto:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hyperbot-container .hyperbot-title h2,
+    .hyperbot-container .current-digit-purple {
+        animation: none;
+    }
+
+    .hyperbot-container .ou-stat-card,
+    .hyperbot-container .ou-chip,
+    .hyperbot-container .action-button,
+    .hyperbot-container .trade-button {
+        transition: none;
+    }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 768px) {
+    .hyperbot-container {
+        height: auto;
+        padding: 12px 10px 120px;
+        border-radius: 10px;
+    }
+
+    .hyperbot-container .hyperbot-title h2 {
+        font-size: 20px;
+    }
+
+    .hyperbot-container .hyperbot-controls {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .hyperbot-container .control-group {
+        flex: 1 1 140px;
+    }
+
+    .hyperbot-container .control-group:last-child {
+        flex: 0 0 auto;
+    }
+
+    .hyperbot-container .control-group select,
+    .hyperbot-container .control-group input[type='number'] {
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .hyperbot-container .current-digit {
+        height: 44px;
+        padding: 0 16px;
+        font-size: 22px;
+    }
+
+    .hyperbot-container .ou-stats-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .hyperbot-container .ou-stat-card {
+        padding: 12px 10px;
+    }
+
+    .hyperbot-container .ou-stat-value {
+        font-size: 20px;
+    }
+
+    .hyperbot-container .ou-stat-pct {
+        display: block;
+        font-size: 12px;
+    }
+
+    .hyperbot-container .predictions-section {
+        padding: 12px;
+    }
+
+    .hyperbot-container .predictions-table {
+        font-size: 12px;
+    }
+
+    .hyperbot-container .prediction-cell {
+        padding: 8px 0;
+    }
+
+    .hyperbot-container .prediction-number {
+        font-size: 18px;
+    }
+
+    .hyperbot-container .prediction-checkbox {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hyperbot-container .prediction-type-badge {
+        width: 14px;
+        height: 14px;
+        font-size: 8px;
+    }
+
+    .hyperbot-container .stake-input-box {
+        height: 32px;
+        padding: 0 2px;
+        font-size: 11px;
+    }
+
+    .hyperbot-container .trading-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hyperbot-container .trade-button {
+        min-height: 48px;
+        font-size: 14px;
+    }
+}

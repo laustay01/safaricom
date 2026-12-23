@@ -1,0 +1,484 @@
+@use 'components/shared/styles/devices' as *;
+
+.dc-tabs {
+    position: relative;
+    display: grid;
+
+    &--top {
+        grid-template-rows: auto 1fr;
+    }
+
+    &--100vw {
+        width: 100vw;
+    }
+
+        &__list {
+        width: 100%;
+        line-height: 38px;
+        display: flex;
+        position: relative;
+
+        @include mobile-or-tablet-screen {
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            min-width: max-content;
+        }
+
+        &--overflow-hidden {
+            overflow-y: hidden;
+            display: block;
+        }
+
+        &--border-bottom {
+            border-bottom: 2px solid var(--general-section-1);
+        }
+
+        &--top {
+            order: 0;
+        }
+
+        &--bottom {
+            order: 1;
+            border-top: 2px solid var(--general-section-1);
+        }
+
+        &--center {
+            justify-content: center;
+            width: fit-content;
+            margin: auto;
+
+            .dc-tabs__item {
+                padding: 0 2.2rem;
+            }
+        }
+
+        &--fit-content {
+            @include mobile-or-tablet-screen {
+                width: fit-content;
+            }
+        }
+
+        &--header-fit-content {
+            width: fit-content;
+
+            @include mobile-or-tablet-screen {
+                display: flex;
+                justify-content: space-evenly;
+            }
+        }
+
+        &:not(&--header-fit-content) {
+            justify-content: center;
+        }
+
+        &--full-width {
+            width: 100vw;
+        }
+    }
+
+    &__item {
+        list-style: none;
+        font-size: 14px !important;
+        font-weight: 500 !important; // Medium weight for inactive tabs
+        text-align: center;
+        white-space: nowrap;
+        color: #ffffff !important; // White text for all navigation items
+        font-family:
+            Arial,
+            Helvetica,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            sans-serif !important;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: pan-x;
+        user-select: none;
+
+        // Tab text - white for all navigation items
+        * {
+            color: #ffffff !important;
+            font-weight: 500 !important;
+            font-family:
+                Arial,
+                Helvetica,
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                sans-serif !important;
+        }
+
+        span,
+        div,
+        p,
+        label {
+            color: #ffffff !important;
+            font-weight: 500 !important;
+            font-family:
+                Arial,
+                Helvetica,
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                sans-serif !important;
+        }
+
+        // Tab icons - use nav token colour
+        svg {
+            fill: var(--nav-icon-color, #fbbf24) !important;
+        }
+
+        svg,
+        svg > path,
+        svg > g > path,
+        svg > * {
+            fill: var(--nav-icon-color, #fbbf24) !important;
+            stroke: none !important;
+            filter: none !important;
+        }
+
+        &__counter {
+            margin-top: -2rem;
+            vertical-align: middle;
+        }
+
+        &__icon {
+            padding-right: 0.7rem;
+
+            @include mobile-or-tablet-screen {
+                padding-right: 0;
+                padding-top: 0.5rem;
+            }
+        }
+
+        &--header-fit-content {
+            padding: 0 29px;
+        }
+
+        &--is-hidden {
+            display: none;
+        }
+
+        &--is-scrollable-and-active {
+            position: relative;
+
+            &:after {
+                border-bottom: 0;
+                content: '';
+                position: absolute;
+                left: 0;
+                display: block;
+                width: 100%;
+            }
+        }
+
+        &:not(.dc-tabs__active) {
+            cursor: pointer;
+            color: #ffffff !important; // White text for all navigation items
+
+            // Non-active tab text - white
+            * {
+                color: #ffffff !important;
+                font-weight: 500 !important;
+                font-family:
+                    Arial,
+                    Helvetica,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    sans-serif !important;
+            }
+
+            span,
+            div,
+            p,
+            label {
+                color: #ffffff !important;
+                font-weight: 500 !important;
+                font-family:
+                    Arial,
+                    Helvetica,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    sans-serif !important;
+            }
+
+            // Non-active tab icons
+            svg {
+                fill: var(--nav-icon-color, #fbbf24) !important;
+            }
+
+            svg,
+            svg > path,
+            svg > g > path,
+            svg > * {
+                fill: var(--nav-icon-color, #fbbf24) !important;
+                stroke: none !important;
+                filter: none !important;
+            }
+
+            &:hover {
+                color: var(--nav-text-color, #ffffff) !important;
+                background: rgba(255, 255, 255, 0.07) !important;
+
+                * {
+                    color: var(--nav-text-color, #ffffff) !important;
+                    font-weight: 500 !important;
+                }
+
+                svg {
+                    fill: var(--nav-icon-color, #fbbf24) !important;
+                }
+
+                svg,
+                svg > path,
+                svg > g > path,
+                svg > * {
+                    fill: var(--nav-icon-color, #fbbf24) !important;
+                    stroke: none !important;
+                    filter: none !important;
+                }
+            }
+        }
+
+        &:not(&--header-fit-content) {
+            width: var(--tab-width);
+        }
+    }
+
+    &__active {
+        font-weight: bold !important;
+        color: var(--nav-text-color, #ffffff) !important;
+        background-color: var(--nav-active-bg, #2b1d00) !important;
+        font-family:
+            Arial,
+            Helvetica,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            sans-serif !important;
+        font-size: 14px !important;
+
+        // Active tab text - white and bold
+        * {
+            color: #ffffff !important;
+            font-weight: bold !important;
+            font-family:
+                Arial,
+                Helvetica,
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                sans-serif !important;
+        }
+
+        span,
+        div,
+        p,
+        label {
+            color: #ffffff !important;
+            font-weight: bold !important;
+            font-family:
+                Arial,
+                Helvetica,
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                sans-serif !important;
+        }
+
+        // Override any theme-based active states
+        &:hover {
+            color: var(--nav-text-color, #ffffff) !important;
+            background-color: var(--nav-active-bg, #2b1d00) !important;
+
+            * {
+                color: #ffffff !important;
+                font-weight: bold !important;
+            }
+
+            span,
+            div,
+            p,
+            label {
+                color: #ffffff !important;
+                font-weight: bold !important;
+            }
+        }
+
+        // Active tab icons - white
+        svg {
+            fill: #ffffff !important;
+        }
+
+        svg,
+        svg > path,
+        svg > g > path,
+        svg > * {
+            fill: #ffffff !important;
+            stroke: none !important;
+        }
+    }
+
+    &__active-line {
+        display: block;
+        position: absolute;
+
+        /* rtl:begin:ignore */
+        left: 0;
+
+        /* rtl:end:ignore */
+        height: 2px;
+        background: var(--text-prominent) !important;
+        transition: all ease-in-out 0.3s;
+
+        &--top {
+            bottom: -2px;
+        }
+
+        &--bottom {
+            top: -2px;
+        }
+
+        &--is-hidden {
+            display: none;
+        }
+
+        &--fit-content {
+            @include mobile-or-tablet-screen {
+                width: 120px;
+            }
+        }
+
+        &:not(&--header-fit-content) {
+            width: var(--tab-width);
+        }
+    }
+}
+
+// Force theme-responsive text for run panel tabs - highest specificity
+.run-panel .dc-tabs__item,
+.run-panel .dc-tabs__active,
+.run-panel .dc-tabs__item:not(.dc-tabs__active) {
+    color: var(--text-prominent) !important;
+    font-weight: bold !important;
+
+    * {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+
+    span,
+    div,
+    p,
+    label {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+}
+
+// Specifically target non-active tabs in run panel
+.run-panel .dc-tabs__item:not(.dc-tabs__active) {
+    color: var(--text-prominent) !important;
+    font-weight: bold !important;
+
+    * {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+
+    span,
+    div,
+    p,
+    label {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+}
+
+// Specifically target ACTIVE tabs in run panel - highest priority
+// Active pill is dark bronze, so use the nav active text colour rather than the theme text
+.run-panel .dc-tabs__item.dc-tabs__active {
+    color: var(--nav-active-text-color) !important;
+    font-weight: bold !important;
+
+    * {
+        color: var(--nav-active-text-color) !important;
+        font-weight: bold !important;
+    }
+
+    span,
+    div,
+    p,
+    label {
+        color: var(--nav-active-text-color) !important;
+        font-weight: bold !important;
+    }
+
+    // Override any active state styling
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--nav-active-text-color) !important;
+
+        * {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+        }
+
+        span,
+        div,
+        p,
+        label {
+            color: var(--nav-active-text-color) !important;
+            font-weight: bold !important;
+        }
+    }
+}
+
+// Force theme-responsive text for reset button - highest specificity
+.run-panel__footer-button,
+.run-panel__clear-button,
+.run-panel .dc-btn--secondary {
+    color: var(--text-prominent) !important;
+    font-weight: bold !important;
+
+    * {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+
+    .dc-btn__text,
+    .dc-btn__icon,
+    span,
+    div,
+    p,
+    label {
+        color: var(--text-prominent) !important;
+        font-weight: bold !important;
+    }
+
+    // Override all button states
+    &:hover,
+    &:focus,
+    &:active,
+    &:visited {
+        color: var(--text-prominent) !important;
+
+        * {
+            color: var(--text-prominent) !important;
+            font-weight: bold !important;
+        }
+
+        .dc-btn__text,
+        .dc-btn__icon,
+        span,
+        div,
+        p,
+        label {
+            color: var(--text-prominent) !important;
+            font-weight: bold !important;
+        }
+    }
+}

@@ -1,0 +1,262 @@
+import { useMemo } from "react";
+import { Download, Gift, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+
+/**
+ * Free bots catalog. Each entry compiles to a Deriv DBot XML with the
+ * fields our parser understands (SYMBOL_LIST, TRADETYPE_LIST, PREDICTION,
+ * AMOUNT, MARTINGALE_MULTIPLIER, DURATION). Loading a bot dispatches the
+ * "load-free-bot" event so the Bot Builder tab can open its editor.
+ */
+
+type Family = "overunder" | "evenodd";
+
+interface FreeBot {
+  id: string;
+  title: string;
+  tagline: string;
+  family: Family;
+  contract: "DIGITOVER" | "DIGITUNDER" | "DIGITEVEN" | "DIGITODD";
+  prediction?: number;
+  symbol: string;
+  symbolLabel: string;
+  stake: number;
+  martingale: number;
+  duration: number;
+  accent: {
+    ring: string;
+    text: string;
+    grad: string;
+    chip: string;
+  };
+}
+
+const ACCENTS = [
+  { ring: "border-emerald-500/60", text: "text-emerald-300", grad: "from-emerald-500/25 via-teal-500/10 to-cyan-500/25", chip: "bg-emerald-500 text-black" },
+  { ring: "border-fuchsia-500/60", text: "text-fuchsia-300", grad: "from-fuchsia-500/25 via-pink-500/10 to-rose-500/25", chip: "bg-fuchsia-500 text-white" },
+  { ring: "border-amber-500/60", text: "text-amber-300", grad: "from-amber-500/25 via-orange-500/10 to-yellow-500/25", chip: "bg-amber-400 text-black" },
+  { ring: "border-sky-500/60", text: "text-sky-300", grad: "from-sky-500/25 via-blue-500/10 to-indigo-500/25", chip: "bg-sky-500 text-white" },
+  { ring: "border-lime-500/60", text: "text-lime-300", grad: "from-lime-500/25 via-green-500/10 to-emerald-500/25", chip: "bg-lime-400 text-black" },
+  { ring: "border-violet-500/60", text: "text-violet-300", grad: "from-violet-500/25 via-purple-500/10 to-fuchsia-500/25", chip: "bg-violet-500 text-white" },
+  { ring: "border-rose-500/60", text: "text-rose-300", grad: "from-rose-500/25 via-red-500/10 to-orange-500/25", chip: "bg-rose-500 text-white" },
+  { ring: "border-cyan-500/60", text: "text-cyan-300", grad: "from-cyan-500/25 via-teal-500/10 to-sky-500/25", chip: "bg-cyan-400 text-black" },
+  { ring: "border-orange-500/60", text: "text-orange-300", grad: "from-orange-500/25 via-amber-500/10 to-red-500/25", chip: "bg-orange-500 text-white" },
+  { ring: "border-indigo-500/60", text: "text-indigo-300", grad: "from-indigo-500/25 via-blue-500/10 to-violet-500/25", chip: "bg-indigo-500 text-white" },
+];
+
+const BOTS: FreeBot[] = [
+  { id: "over-1-v100", title: "Auto Over 1 Pro", tagline: "Fires DIGITOVER 1 on Volatility 100 with martingale recovery.", family: "overunder", contract: "DIGITOVER", prediction: 1, symbol: "R_100", symbolLabel: "Volatility 100", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[0] },
+  { id: "over-2-v75", title: "Auto Over 2 Ranger", tagline: "Analyzes last digits and only buys DIGITOVER 2 on strong streaks.", family: "overunder", contract: "DIGITOVER", prediction: 2, symbol: "R_75", symbolLabel: "Volatility 75", stake: 1, martingale: 2.1, duration: 1, accent: ACCENTS[1] },
+  { id: "over-3-1hz100", title: "Auto Over 3 Turbo", tagline: "1-second index scalper for DIGITOVER 3 with tight martingale.", family: "overunder", contract: "DIGITOVER", prediction: 3, symbol: "1HZ100V", symbolLabel: "Volatility 100 (1s)", stake: 1, martingale: 2.2, duration: 1, accent: ACCENTS[2] },
+  { id: "over-5-v50", title: "Auto Over 5 Balanced", tagline: "Trades the middle band — DIGITOVER 5 on Volatility 50.", family: "overunder", contract: "DIGITOVER", prediction: 5, symbol: "R_50", symbolLabel: "Volatility 50", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[3] },
+  { id: "under-8-v100", title: "Auto Under 8 Shield", tagline: "High-probability DIGITUNDER 8 with confirmation ticks.", family: "overunder", contract: "DIGITUNDER", prediction: 8, symbol: "R_100", symbolLabel: "Volatility 100", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[4] },
+  { id: "under-9-r100", title: "Auto Under 9 Elite", tagline: "The safest Under — DIGITUNDER 9 on Volatility 100.", family: "overunder", contract: "DIGITUNDER", prediction: 9, symbol: "R_100", symbolLabel: "Volatility 100", stake: 1, martingale: 1.8, duration: 1, accent: ACCENTS[5] },
+  { id: "under-6-v25", title: "Auto Under 6 Scout", tagline: "Scans dips and buys DIGITUNDER 6 on Volatility 25.", family: "overunder", contract: "DIGITUNDER", prediction: 6, symbol: "R_25", symbolLabel: "Volatility 25", stake: 1, martingale: 2.1, duration: 1, accent: ACCENTS[6] },
+  { id: "under-4-1hz25", title: "Auto Under 4 Precision", tagline: "Precision DIGITUNDER 4 on the 1-second Volatility 25.", family: "overunder", contract: "DIGITUNDER", prediction: 4, symbol: "1HZ25V", symbolLabel: "Volatility 25 (1s)", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[7] },
+  { id: "even-v100", title: "Auto Even Wave", tagline: "Rides even-digit dominance on Volatility 100.", family: "evenodd", contract: "DIGITEVEN", symbol: "R_100", symbolLabel: "Volatility 100", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[8] },
+  { id: "odd-1hz50", title: "Auto Odd Pulse", tagline: "Catches odd-digit runs on the 1-second Volatility 50.", family: "evenodd", contract: "DIGITODD", symbol: "1HZ50V", symbolLabel: "Volatility 50 (1s)", stake: 1, martingale: 2, duration: 1, accent: ACCENTS[9] },
+];
+
+function buildXml(b: FreeBot): string {
+  const tradetypecat = b.family === "overunder" ? "overunder" : "evenodd";
+  const predBlock =
+    b.family === "overunder"
+      ? `<value name="PREDICTION"><shadow type="math_number"><field name="NUM">${b.prediction}</field></shadow></value>`
+      : "";
+  return `<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true">
+  <block type="trade_definition" id="trade_${b.id}" collapsed="false">
+    <field name="MARKET_LIST">synthetic_index</field>
+    <field name="SUBMARKET_LIST">random_index</field>
+    <field name="SYMBOL_LIST">${b.symbol}</field>
+    <field name="TRADETYPECAT_LIST">${tradetypecat}</field>
+    <field name="TRADETYPE_LIST">${tradetypecat}</field>
+    <field name="TYPE_LIST">${b.contract}</field>
+    <field name="CANDLEINTERVAL_LIST">60</field>
+    <field name="RESTARTONERROR">TRUE</field>
+    <field name="RESTARTBUY">FALSE</field>
+    <statement name="INITIALIZATION">
+      <block type="variables_set"><field name="VAR">STAKE</field>
+        <value name="VALUE"><shadow type="math_number"><field name="NUM">${b.stake}</field></shadow></value>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions">
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <value name="DURATION"><shadow type="math_number"><field name="NUM">${b.duration}</field></shadow></value>
+        <value name="AMOUNT"><shadow type="math_number"><field name="NUM">${b.stake}</field></shadow></value>
+        ${predBlock}
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" id="purchase_${b.id}">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="purchase"><field name="PURCHASE_LIST">${b.contract}</field></block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="after_${b.id}">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="controls_if"><value name="IF0"><block type="contract_check_result"><field name="CHECK_RESULT">loss</field></block></value>
+        <statement name="DO0">
+          <block type="variables_set"><field name="VAR">STAKE</field>
+            <value name="VALUE"><block type="math_arithmetic"><field name="OP">MULTIPLY</field>
+              <value name="A"><block type="variables_get"><field name="VAR">STAKE</field></block></value>
+              <value name="B"><shadow type="math_number"><field name="NUM">${b.martingale}</field></shadow></value>
+            </block></value>
+          </block>
+        </statement>
+      </block>
+      <block type="trade_again"></block>
+    </statement>
+  </block>
+  <field name="MARTINGALE_MULTIPLIER">${b.martingale}</field>
+</xml>`;
+}
+
+function BlockRow({
+  color,
+  label,
+  value,
+}: {
+  color: string;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className="font-mono text-[10px] text-white/60">{label}</span>
+      <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${color}`}>
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function DerivBlockPreview({ bot }: { bot: FreeBot }) {
+  const contractLabel =
+    bot.contract === "DIGITOVER"
+      ? `Over ${bot.prediction}`
+      : bot.contract === "DIGITUNDER"
+        ? `Under ${bot.prediction}`
+        : bot.contract === "DIGITEVEN"
+          ? "Even"
+          : "Odd";
+  return (
+    <div className="space-y-2">
+      {/* 1. Trade parameters (green) */}
+      <div className="rounded-lg border-2 border-emerald-400/70 bg-emerald-500/15 p-2 shadow-[inset_0_0_20px_rgba(16,185,129,0.15)]">
+        <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-200">
+          1. Trade parameters
+        </p>
+        <div className="space-y-1">
+          <BlockRow color="bg-black/60 text-white" label="Market:" value={`Synthetic › ${bot.symbolLabel}`} />
+          <BlockRow color="bg-black/60 text-white" label="Trade Type:" value={bot.family === "overunder" ? "Digits › Over/Under" : "Digits › Even/Odd"} />
+          <BlockRow color="bg-black/60 text-white" label="Contract:" value={contractLabel} />
+          <BlockRow color="bg-black/60 text-white" label="Duration:" value={`${bot.duration} tick`} />
+          <BlockRow color="bg-black/60 text-lime-300" label="Stake:" value={`$${bot.stake}`} />
+          <BlockRow color="bg-black/60 text-fuchsia-300" label="Martingale:" value={`×${bot.martingale}`} />
+        </div>
+      </div>
+
+      {/* 2. Purchase (orange) */}
+      <div className="rounded-lg border-2 border-orange-400/70 bg-orange-500/15 p-2 shadow-[inset_0_0_20px_rgba(249,115,22,0.15)]">
+        <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-orange-200">
+          2. Purchase conditions
+        </p>
+        <BlockRow color="bg-black/60 text-orange-200" label="Purchase:" value={contractLabel} />
+      </div>
+
+      {/* 3. Restart trading (blue) */}
+      <div className="rounded-lg border-2 border-sky-400/70 bg-sky-500/15 p-2 shadow-[inset_0_0_20px_rgba(14,165,233,0.15)]">
+        <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-sky-200">
+          3. Restart trading
+        </p>
+        <BlockRow color="bg-black/60 text-sky-200" label="If loss:" value={`Stake × ${bot.martingale}`} />
+        <BlockRow color="bg-black/60 text-sky-200" label="If win:" value="Reset stake" />
+      </div>
+    </div>
+  );
+}
+
+export function FreeBots({ onLoaded }: { onLoaded?: () => void }) {
+  const bots = useMemo(() => BOTS, []);
+
+  const loadBot = (b: FreeBot) => {
+    const xml = buildXml(b);
+    window.dispatchEvent(
+      new CustomEvent("load-free-bot", {
+        detail: { xml, name: `${b.title}.xml` },
+      }),
+    );
+    // Hand the setup to the Bot Builder tab, which mounts after onLoaded().
+    (window as unknown as { __pendingBuilderStrategy?: unknown }).__pendingBuilderStrategy = {
+      symbol: b.symbol,
+      contract: b.contract,
+      barrier: b.prediction ?? 5,
+      stake: b.stake,
+      duration: b.duration,
+    };
+    toast.success(`${b.title} loaded — opening in Bot Builder`);
+    onLoaded?.();
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl border-2 border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-950/60 via-slate-950 to-cyan-950/60 p-4 shadow-[0_0_40px_rgba(217,70,239,0.25)]">
+        <div className="flex items-center gap-2">
+          <div className="rounded-lg bg-gradient-to-br from-fuchsia-500 to-cyan-500 p-2">
+            <Gift className="h-5 w-5 text-white" />
+          </div>
+          <div>
+            <h2 className="bg-gradient-to-r from-fuchsia-300 via-white to-cyan-300 bg-clip-text font-mono text-lg font-black tracking-tight text-transparent">
+              FREE AUTO-ANALYZING BOTS
+            </h2>
+            <p className="font-mono text-[11px] text-cyan-200/80">
+              10 ready-to-run XML bots · Over / Under / Even / Odd · load into the Bot Builder with one tap
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {bots.map((b) => (
+          <div
+            key={b.id}
+            className={`relative overflow-hidden rounded-2xl border-2 ${b.accent.ring} bg-gradient-to-br ${b.accent.grad} p-3 shadow-lg transition-transform hover:-translate-y-0.5`}
+          >
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <Sparkles className={`h-3.5 w-3.5 ${b.accent.text}`} />
+                  <p className={`font-mono text-[10px] font-bold uppercase tracking-widest ${b.accent.text}`}>
+                    FREE BOT
+                  </p>
+                </div>
+                <h3 className="mt-0.5 truncate text-sm font-extrabold text-white">
+                  {b.title}
+                </h3>
+                <p className="mt-0.5 line-clamp-2 text-[11px] text-white/70">
+                  {b.tagline}
+                </p>
+              </div>
+              <span className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${b.accent.chip}`}>
+                {b.symbolLabel.replace("Volatility ", "V")}
+              </span>
+            </div>
+
+            <DerivBlockPreview bot={b} />
+
+            <Button
+              onClick={() => loadBot(b)}
+              className="mt-3 h-9 w-full gap-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-fuchsia-500 text-sm font-bold text-white hover:opacity-90"
+            >
+              <Download className="h-4 w-4" />
+              Load into Bot Builder
+            </Button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

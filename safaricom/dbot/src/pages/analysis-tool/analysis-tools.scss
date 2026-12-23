@@ -1,0 +1,1083 @@
+// Analysis tool and Analysis Tools tab buttons
+
+$at-bg: #0b1029;
+$at-panel-top: #1a2250;
+$at-panel-bottom: #121839;
+$at-edge: rgba(120, 140, 255, 0.16);
+$at-text: #eef1ff;
+$at-muted: #8f97c9;
+$at-cyan: #2fd5e8; // even / over / rise
+$at-pink: #ff4f9a; // odd / under / fall
+$at-amber: #ffc247; // latest digit, equal
+$at-green: #3ee08f; // most frequent, run
+$at-red: #ff5d5d; // least frequent
+
+@mixin at-panel-surface {
+    background: linear-gradient(160deg, $at-panel-top 0%, $at-panel-bottom 100%);
+    border: 1px solid $at-edge;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes at-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($at-amber, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba($at-amber, 0);
+    }
+}
+
+// =================================================================
+// Analysis tool page
+// =================================================================
+.analysis-tool {
+    min-height: 100%;
+    padding: 24px clamp(12px, 3vw, 32px) 48px;
+    background:
+        radial-gradient(900px 500px at 0% 0%, rgba($at-cyan, 0.1), transparent 60%),
+        radial-gradient(800px 500px at 100% 100%, rgba($at-pink, 0.08), transparent 60%),
+        $at-bg;
+    color: $at-text;
+    font-family: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+    border-radius: 16px;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0;
+    }
+
+    h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.02rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+
+        &::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            border-radius: 4px;
+            background: linear-gradient($at-cyan, $at-pink);
+        }
+    }
+
+    .at-tone-a {
+        color: $at-cyan;
+    }
+    .at-tone-b {
+        color: $at-pink;
+    }
+    .at-tone-c {
+        color: $at-amber;
+    }
+
+    // ---------------------------------------------------------------
+    // Header and controls
+    // ---------------------------------------------------------------
+    .at-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .at-title {
+        font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, $at-cyan, #8f7bff 55%, $at-pink);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .at-subtitle {
+        margin-top: 6px;
+        color: $at-muted;
+        font-size: 0.9rem;
+    }
+
+    .at-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid $at-edge;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+
+        &::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: $at-muted;
+        }
+
+        &--live {
+            border-color: rgba($at-green, 0.4);
+            color: $at-green;
+
+            &::before {
+                background: $at-green;
+                box-shadow: 0 0 10px $at-green;
+            }
+        }
+        &--connecting {
+            color: $at-amber;
+
+            &::before {
+                background: $at-amber;
+            }
+        }
+        &--offline {
+            color: $at-red;
+
+            &::before {
+                background: $at-red;
+            }
+        }
+    }
+
+    .at-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 14px;
+        border-radius: 14px;
+        @include at-panel-surface;
+    }
+
+    .at-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: $at-muted;
+        flex: 1 1 180px;
+
+        select {
+            appearance: none;
+            width: 100%;
+            padding: 11px 38px 11px 14px;
+            border-radius: 10px;
+            border: 1px solid $at-edge;
+            background: rgba(8, 12, 34, 0.7)
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232fd5e8' stroke-width='2'/%3E%3C/svg%3E")
+                no-repeat right 14px center;
+            color: $at-text;
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                border-color: rgba($at-cyan, 0.5);
+            }
+
+            &:focus-visible {
+                outline: none;
+                border-color: $at-cyan;
+                box-shadow: 0 0 0 3px rgba($at-cyan, 0.25);
+            }
+        }
+
+        optgroup,
+        option {
+            background: $at-panel-bottom;
+            color: $at-text;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Hero price
+    // ---------------------------------------------------------------
+    .at-hero {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 28px;
+        margin-bottom: 20px;
+        border-radius: 18px;
+        overflow: hidden;
+        background:
+            linear-gradient(120deg, rgba($at-cyan, 0.18), rgba(#8f7bff, 0.12) 50%, rgba($at-pink, 0.16)),
+            $at-panel-bottom;
+        border: 1px solid rgba($at-cyan, 0.25);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+        &__market {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        &__name {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        &__meta {
+            font-size: 0.8rem;
+            color: $at-muted;
+        }
+    }
+
+    .at-price {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.01em;
+
+        &__digit {
+            display: inline-block;
+            min-width: 0.85em;
+            margin-left: 4px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: $at-amber;
+            color: $at-bg;
+            text-align: center;
+            box-shadow: 0 0 24px rgba($at-amber, 0.55);
+        }
+
+        &--empty {
+            color: $at-muted;
+        }
+    }
+
+    .at-empty {
+        padding: 36px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+        border: 1px dashed rgba($at-cyan, 0.3);
+        background: rgba(255, 255, 255, 0.02);
+        color: $at-muted;
+        text-align: center;
+    }
+
+    // ---------------------------------------------------------------
+    // Layout
+    // ---------------------------------------------------------------
+    .at-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .at-panel {
+        padding: 20px 22px;
+        border-radius: 16px;
+        min-width: 0;
+        @include at-panel-surface;
+
+        &--wide {
+            grid-column: 1 / -1;
+        }
+
+        &__head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 16px;
+            margin-bottom: 16px;
+
+            h2 {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .at-note {
+        margin-top: 14px;
+        font-size: 0.85rem;
+
+        strong {
+            color: $at-amber;
+        }
+
+        &--muted {
+            color: $at-muted;
+            font-size: 0.78rem;
+        }
+    }
+
+    .at-subhead {
+        margin: 20px 0 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: $at-muted;
+    }
+
+    // ---------------------------------------------------------------
+    // Digit distribution
+    // ---------------------------------------------------------------
+    .at-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 0.78rem;
+        color: $at-muted;
+
+        &__item::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 6px;
+            border-radius: 50%;
+            vertical-align: -1px;
+        }
+        &__item.is-most::before {
+            background: $at-green;
+            box-shadow: 0 0 6px $at-green;
+        }
+        &__item.is-least::before {
+            background: $at-red;
+            box-shadow: 0 0 6px $at-red;
+        }
+        &__item.is-current::before {
+            background: $at-amber;
+            box-shadow: 0 0 6px $at-amber;
+        }
+    }
+
+    .at-digits {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .at-digit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 4px 10px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(255, 255, 255, 0.06);
+        background: rgba(8, 12, 34, 0.55);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: rgba($at-cyan, 0.35);
+        }
+
+        &__pct {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        &__bar {
+            position: relative;
+            width: 14px;
+            height: 120px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+
+            i {
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: 999px;
+                background: linear-gradient(to top, rgba($at-cyan, 0.35), $at-cyan);
+                box-shadow: 0 0 12px rgba($at-cyan, 0.6);
+                transition: height 0.4s ease;
+            }
+        }
+
+        &__num {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        &__count {
+            font-size: 0.7rem;
+            color: $at-muted;
+        }
+
+        &.is-most {
+            border-color: rgba($at-green, 0.45);
+
+            .at-digit__bar i {
+                background: linear-gradient(to top, rgba($at-green, 0.35), $at-green);
+                box-shadow: 0 0 12px rgba($at-green, 0.7);
+            }
+            .at-digit__pct {
+                color: $at-green;
+            }
+        }
+
+        &.is-least {
+            border-color: rgba($at-red, 0.45);
+
+            .at-digit__bar i {
+                background: linear-gradient(to top, rgba($at-red, 0.35), $at-red);
+                box-shadow: 0 0 12px rgba($at-red, 0.7);
+            }
+            .at-digit__pct {
+                color: $at-red;
+            }
+        }
+
+        &.is-current {
+            border-color: $at-amber;
+            background: rgba($at-amber, 0.08);
+
+            .at-digit__num {
+                background: $at-amber;
+                color: $at-bg;
+                animation: at-pulse 1.4s ease-out infinite;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Split bars (even/odd, over/under, rise/fall)
+    // ---------------------------------------------------------------
+    .at-split {
+        &__labels {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+
+            strong {
+                font-size: 1.05rem;
+                margin-left: 4px;
+            }
+        }
+
+        &__track {
+            display: flex;
+            gap: 3px;
+            height: 16px;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(8, 12, 34, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        &__fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+    }
+
+    .at-fill-a {
+        background: linear-gradient(90deg, rgba($at-cyan, 0.6), $at-cyan);
+        box-shadow: 0 0 10px rgba($at-cyan, 0.6);
+    }
+    .at-fill-b {
+        background: linear-gradient(90deg, $at-pink, rgba($at-pink, 0.6));
+        box-shadow: 0 0 10px rgba($at-pink, 0.6);
+    }
+    .at-fill-c {
+        background: $at-amber;
+        box-shadow: 0 0 10px rgba($at-amber, 0.6);
+    }
+
+    .at-eo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 14px;
+
+        &__chip {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+
+            &.at-tone-a {
+                background: rgba($at-cyan, 0.14);
+                border: 1px solid rgba($at-cyan, 0.35);
+            }
+            &.at-tone-b {
+                background: rgba($at-pink, 0.14);
+                border: 1px solid rgba($at-pink, 0.35);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Barrier table
+    // ---------------------------------------------------------------
+    .at-barriers {
+        width: 100%;
+        margin-top: 16px;
+        border-collapse: separate;
+        border-spacing: 0 3px;
+        font-size: 0.82rem;
+
+        th {
+            text-align: left;
+            font-weight: 600;
+            color: $at-muted;
+            padding: 4px 10px;
+        }
+
+        td {
+            padding: 6px 10px;
+            background: rgba(8, 12, 34, 0.45);
+
+            &:first-child {
+                border-radius: 8px 0 0 8px;
+                font-weight: 700;
+            }
+            &:last-child {
+                border-radius: 0 8px 8px 0;
+            }
+        }
+
+        td:nth-child(2) {
+            color: $at-cyan;
+        }
+        td:nth-child(3) {
+            color: $at-pink;
+        }
+
+        tbody tr {
+            cursor: pointer;
+
+            &:hover td {
+                background: rgba(255, 255, 255, 0.06);
+            }
+
+            &.is-selected td {
+                background: rgba($at-amber, 0.16);
+
+                &:first-child {
+                    color: $at-amber;
+                    box-shadow: inset 3px 0 0 $at-amber;
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Next digit + signals
+    // ---------------------------------------------------------------
+    .at-next {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+
+        &__item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 6px;
+            border-radius: 14px;
+            background: rgba(8, 12, 34, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            &.is-top {
+                border-color: $at-cyan;
+                background: linear-gradient(160deg, rgba($at-cyan, 0.22), rgba($at-cyan, 0.05));
+                box-shadow: 0 0 20px rgba($at-cyan, 0.3);
+
+                .at-next__digit {
+                    color: $at-cyan;
+                    text-shadow: 0 0 14px rgba($at-cyan, 0.7);
+                }
+            }
+        }
+
+        &__digit {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        &__prob {
+            font-size: 0.78rem;
+            color: $at-muted;
+        }
+    }
+
+    .at-signals {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .at-signal {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'contract pick'
+            'edge value';
+        gap: 6px 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(8, 12, 34, 0.45);
+        font-size: 0.85rem;
+
+        &__contract {
+            grid-area: contract;
+            color: $at-muted;
+        }
+
+        &__pick {
+            grid-area: pick;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        &__edge {
+            grid-area: edge;
+            align-self: center;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+
+            i {
+                display: block;
+                height: 100%;
+                border-radius: 999px;
+                background: linear-gradient(90deg, rgba($at-green, 0.5), $at-green);
+                box-shadow: 0 0 8px rgba($at-green, 0.6);
+                transition: width 0.4s ease;
+            }
+        }
+
+        &__value {
+            grid-area: value;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: $at-green;
+            text-align: right;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Recent digit stream
+    // ---------------------------------------------------------------
+    .at-stream {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        &__digit {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(8, 12, 34, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            &.is-over {
+                color: $at-cyan;
+                border-color: rgba($at-cyan, 0.35);
+            }
+            &.is-under {
+                color: $at-pink;
+                border-color: rgba($at-pink, 0.35);
+            }
+            &.is-equal {
+                color: $at-amber;
+                border-color: rgba($at-amber, 0.35);
+            }
+
+            &.is-latest {
+                background: $at-amber;
+                border-color: $at-amber;
+                color: $at-bg;
+                box-shadow: 0 0 14px rgba($at-amber, 0.7);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // All markets overview
+    // ---------------------------------------------------------------
+    .at-overview {
+        &__scroll {
+            overflow-x: auto;
+            margin: 0 -22px;
+            padding: 0 22px;
+        }
+
+        &__table {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+            font-size: 0.85rem;
+
+            th {
+                text-align: left;
+                font-weight: 600;
+                color: $at-muted;
+                padding: 8px 12px;
+                white-space: nowrap;
+            }
+
+            td {
+                padding: 11px 12px;
+                background: rgba(8, 12, 34, 0.45);
+                white-space: nowrap;
+
+                &:first-child {
+                    border-radius: 10px 0 0 10px;
+                }
+                &:last-child {
+                    border-radius: 0 10px 10px 0;
+                }
+            }
+
+            tbody tr {
+                cursor: pointer;
+
+                &:hover td {
+                    background: rgba(255, 255, 255, 0.06);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid $at-cyan;
+                    outline-offset: 1px;
+                }
+
+                &.is-selected td {
+                    background: rgba($at-cyan, 0.12);
+
+                    &:first-child {
+                        box-shadow: inset 3px 0 0 $at-cyan;
+                    }
+                }
+            }
+        }
+
+        &__name {
+            font-weight: 700;
+        }
+
+        &__digit {
+            font-weight: 800;
+            color: $at-amber;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Small screens and motion
+    // ---------------------------------------------------------------
+    @media (max-width: 640px) {
+        .at-digits {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .at-digit__bar {
+            height: 72px;
+        }
+
+        .at-header {
+            flex-direction: column;
+        }
+
+        .at-hero {
+            padding: 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .at-digit,
+        .at-digit__bar i,
+        .at-split__fill,
+        .at-signal__edge i {
+            transition: none;
+        }
+
+        .at-digit.is-current .at-digit__num {
+            animation: none;
+        }
+    }
+}
+
+// =================================================================
+// Analysis Tools tab: tool buttons, Trading Configuration, modal
+// (extra parent selectors so these win over analysis-tools.scss)
+// =================================================================
+.analysis-tools {
+    .analysis-tools__cards-container .analysis-tools__card {
+        --card-accent: #{$at-cyan};
+        position: relative;
+        background: linear-gradient(160deg, $at-panel-top, $at-panel-bottom);
+        border: 1.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        color: $at-text;
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+            transform 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--card-accent);
+            box-shadow: 0 0 12px var(--card-accent);
+        }
+
+        .analysis-tools__card-label {
+            color: inherit;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        &:nth-child(2) {
+            --card-accent: #{$at-pink};
+        }
+        &:nth-child(3) {
+            --card-accent: #{$at-amber};
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--card-accent);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 14px var(--card-accent);
+        }
+
+        &.analysis-tools__card--active {
+            background: var(--card-accent);
+            border-color: var(--card-accent);
+            color: $at-bg;
+            box-shadow: 0 0 24px var(--card-accent);
+
+            &::before {
+                background: rgba(255, 255, 255, 0.6);
+                box-shadow: none;
+            }
+        }
+    }
+
+    .analysis-tools__actions .analysis-tools__trade-button {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, $at-cyan, #8f7bff 50%, $at-pink);
+        background-size: 200% 100%;
+        color: $at-bg;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 22px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba($at-pink, 0.3);
+        transition:
+            background-position 0.4s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            background-position: 100% 0;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 26px rgba($at-cyan, 0.4);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    // Modal
+    .analysis-tools__trade-modal-backdrop {
+        background: rgba(5, 8, 24, 0.72);
+        backdrop-filter: blur(4px);
+    }
+
+    .analysis-tools__trade-modal {
+        background: linear-gradient(160deg, $at-panel-top, $at-panel-bottom);
+        border: 1px solid rgba($at-cyan, 0.25);
+        border-radius: 18px;
+        color: $at-text;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba($at-cyan, 0.12);
+
+        label {
+            color: $at-muted;
+            font-weight: 600;
+        }
+
+        select,
+        input {
+            background: rgba(8, 12, 34, 0.75);
+            color: $at-text;
+            border: 1px solid $at-edge;
+            border-radius: 10px;
+
+            &:focus-visible {
+                outline: none;
+                border-color: $at-cyan;
+                box-shadow: 0 0 0 3px rgba($at-cyan, 0.25);
+            }
+        }
+
+        option {
+            background: $at-panel-bottom;
+            color: $at-text;
+        }
+    }
+
+    .analysis-tools__trade-modal-header {
+        color: $at-text;
+        font-weight: 700;
+
+        .analysis-tools__trade-close {
+            background: rgba(255, 255, 255, 0.05);
+            color: $at-text;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                background: $at-red;
+                border-color: $at-red;
+                color: #fff;
+            }
+        }
+    }
+
+    .analysis-tools__trade-footer .analysis-tools__trade-run {
+        background: linear-gradient(120deg, $at-green, #22c4a0);
+        color: $at-bg;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 28px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba($at-green, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 26px rgba($at-green, 0.55);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    .analysis-tools__card,
+    .analysis-tools__trade-button,
+    .analysis-tools__trade-run,
+    .analysis-tools__trade-close {
+        &:focus-visible {
+            outline: 2px solid $at-amber;
+            outline-offset: 3px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .analysis-tools__card,
+        .analysis-tools__trade-button,
+        .analysis-tools__trade-run {
+            transition: none;
+
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+}// Tool buttons side by side
+.analysis-tools {
+    .analysis-tools__cards-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .analysis-tools__cards-container .analysis-tools__card {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 14px 12px 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .analysis-tools__card-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    @media (max-width: 480px) {
+        .analysis-tools__cards-container {
+            gap: 8px;
+        }
+
+        .analysis-tools__cards-container .analysis-tools__card {
+            padding: 12px 6px 12px 10px;
+
+            .analysis-tools__card-label {
+                font-size: 0.85rem;
+            }
+        }
+    }
+}

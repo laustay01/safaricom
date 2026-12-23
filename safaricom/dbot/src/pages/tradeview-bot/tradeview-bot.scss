@@ -1,0 +1,372 @@
+.tradeview-bot {
+    padding: 16px;
+    color: var(--text-prominent);
+    display: grid;
+    gap: 12px;
+    min-height: 100%;
+    overflow: visible;
+}
+
+.tradeview-bot__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tradeview-bot__header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.tradeview-bot__controls {
+    display: flex;
+    gap: 8px;
+}
+
+.tradeview-bot__controls select {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-normal);
+    background: var(--general-main-1);
+    color: var(--text-general);
+    padding: 0 10px;
+}
+
+.tradeview-bot__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-less-prominent);
+}
+
+.tradeview-bot__ai {
+    border: 1px solid var(--border-normal);
+    border-radius: 12px;
+    background: var(--general-main-1);
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.tradeview-bot__ai-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.tradeview-bot__badge {
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.tradeview-bot__badge.rise {
+    background: rgba(18, 183, 106, 0.18);
+    color: #12b76a;
+}
+
+.tradeview-bot__badge.fall {
+    background: rgba(240, 68, 56, 0.18);
+    color: #f04438;
+}
+
+.tradeview-bot__badge.wait {
+    background: rgba(245, 158, 11, 0.18);
+    color: #f59e0b;
+}
+
+.tradeview-bot__ai-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-less-prominent);
+}
+
+.tradeview-bot__macd {
+    height: 64px;
+    display: flex;
+    align-items: end;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 8px;
+    background: var(--general-main-2);
+}
+
+.tradeview-bot__macd-bar {
+    width: 100%;
+    max-width: 7px;
+    border-radius: 2px;
+    opacity: 0.95;
+}
+
+.tradeview-bot__macd-bar.rise {
+    background: #12b76a;
+}
+
+.tradeview-bot__macd-bar.fall {
+    background: #f04438;
+}
+
+.tradeview-bot__reasons {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-general);
+    font-size: 12px;
+    display: grid;
+    gap: 4px;
+}
+
+.tradeview-bot__meta .ok {
+    color: #12b76a;
+    font-weight: 700;
+}
+
+.tradeview-bot__meta .bad {
+    color: #f04438;
+    font-weight: 700;
+}
+
+.tradeview-bot__chart {
+    height: 420px;
+    border-radius: 12px;
+    border: 1px solid var(--border-normal);
+    background: var(--general-main-2);
+    padding: 0;
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+}
+
+.tradeview-bot__chart-inner {
+    position: relative;
+    height: 420px;
+    min-width: 100%;
+}
+
+.tradeview-bot__candles-row {
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    z-index: 2;
+}
+
+.tradeview-bot__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.tradeview-bot__line {
+    fill: none;
+    stroke-width: 2;
+    opacity: 0.95;
+}
+
+.tradeview-bot__line--ema9 {
+    stroke: #60a5fa;
+}
+
+.tradeview-bot__line--ema21 {
+    stroke: #f59e0b;
+}
+
+.tradeview-bot__scan-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(96, 165, 250, 0.9), transparent);
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+    animation: chart-scan 3.8s linear infinite;
+    z-index: 4;
+    pointer-events: none;
+}
+
+@keyframes chart-scan {
+    0% {
+        left: 0;
+        opacity: 0.1;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.8;
+    }
+    100% {
+        left: calc(100% - 2px);
+        opacity: 0.1;
+    }
+}
+
+.tradeview-bot__candle {
+    position: relative;
+    height: 100%;
+    min-width: 8px;
+    width: 8px;
+}
+
+.tradeview-bot__wick,
+.tradeview-bot__body {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+}
+
+.tradeview-bot__wick {
+    width: 2px;
+    opacity: 0.95;
+}
+
+.tradeview-bot__body {
+    width: 100%;
+    min-height: 3px;
+    border-radius: 2px;
+}
+
+.tradeview-bot__wick.rise,
+.tradeview-bot__body.rise {
+    background: #12b76a;
+}
+
+.tradeview-bot__wick.fall,
+.tradeview-bot__body.fall {
+    background: #f04438;
+}
+
+.tradeview-bot__orb {
+    position: fixed;
+    right: 18px;
+    bottom: 92px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 30%, #fca5a5, #7b1e2b 70%);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+.tradeview-bot__orb-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 2px solid rgba(252, 165, 165, 0.8);
+    animation: orbPulse 1.4s ease-in-out infinite;
+}
+
+.tradeview-bot__orb.active .tradeview-bot__orb-ring {
+    border-color: #22c55e;
+}
+
+.tradeview-bot__orb-core {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.tradeview-bot__orb-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 160px;
+    width: min(92vw, 340px);
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px;
+    z-index: 30;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.tradeview-bot__orb-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.tradeview-bot__orb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tradeview-bot__orb-grid label {
+    display: grid;
+    gap: 4px;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.tradeview-bot__orb-grid input {
+    background: #111827;
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+.tradeview-bot__orb-stats {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #93c5fd;
+}
+
+.tradeview-bot__orb-status {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #d1d5db;
+}
+
+.tradeview-bot__orb-actions {
+    margin-top: 10px;
+}
+
+.tradeview-bot__orb-actions button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: #7b1e2b;
+    cursor: pointer;
+}
+
+.tradeview-bot__orb-actions button.stop {
+    background: #b91c1c;
+}
+
+@keyframes orbPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.7;
+    }
+}
+

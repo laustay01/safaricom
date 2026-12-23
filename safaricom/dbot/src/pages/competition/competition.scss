@@ -1,0 +1,792 @@
+@use 'components/shared/styles/constants' as *;
+@use 'components/shared/styles/mixins' as *;
+
+// Casino/Gaming Theme Colors
+$casino-gold: #FFD700;
+$casino-gold-dark: #FFA500;
+$casino-purple: #6A1B9A;
+$casino-purple-dark: #4A148C;
+$casino-neon: #00FFFF;
+$casino-neon-pink: #FF00FF;
+$casino-bg-dark: #0A0A0F;
+$casino-bg-gradient: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+$casino-card-bg: rgba(26, 26, 46, 0.95);
+$casino-glow: rgba(255, 215, 0, 0.5);
+
+// Animations
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px $casino-glow, 0 0 20px $casino-glow, 0 0 30px $casino-glow;
+    }
+    50% {
+        box-shadow: 0 0 20px $casino-glow, 0 0 30px $casino-glow, 0 0 40px $casino-glow;
+    }
+}
+
+@keyframes emoji-laughing {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(5deg);
+    }
+    75% {
+        transform: scale(1.2) rotate(-3deg);
+    }
+}
+
+@keyframes emoji-smiling {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.15) rotate(2deg);
+    }
+}
+
+@keyframes emoji-normal {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes emoji-sad {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(0.95) rotate(-2deg);
+    }
+    50% {
+        transform: scale(0.9) rotate(2deg);
+    }
+    75% {
+        transform: scale(0.95) rotate(-1deg);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.competition-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto; // Allow page scrolling if needed
+    overflow-x: hidden;
+    background: $casino-bg-gradient;
+    position: relative;
+    box-sizing: border-box;
+    padding-bottom: 8rem;
+
+    @media (min-width: 768px) {
+        padding: 2rem;
+        padding-bottom: 8rem;
+        max-width: 1400px;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(106, 27, 154, 0.3) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+            radial-gradient(circle at 40% 20%, rgba(0, 255, 255, 0.15) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Custom scrollbar for competition container */
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, $casino-gold, $casino-gold-dark);
+        border-radius: 10px;
+        
+        &:hover {
+            background: $casino-gold;
+        }
+    }
+
+}
+
+.competition-header {
+    padding: 1rem;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    background: linear-gradient(135deg, rgba(106, 27, 154, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+    border-radius: 0.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    @media (min-width: 768px) {
+        padding: 2rem;
+        border-radius: 1rem;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1.6rem;
+
+        @include mobile-or-tablet-screen {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        > div:first-child {
+            flex: 1;
+            text-align: center;
+
+            @include mobile-or-tablet-screen {
+                text-align: center;
+            }
+        }
+    }
+
+    .competition-title {
+        color: $casino-gold;
+        margin-bottom: 0.4rem;
+        font-size: 2.5rem;
+        font-weight: 900;
+        text-shadow: 
+            0 0 10px rgba(255, 215, 0, 0.8),
+            0 0 20px rgba(255, 215, 0, 0.6),
+            0 0 30px rgba(255, 215, 0, 0.4);
+        animation: pulse-glow 3s ease-in-out infinite;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+
+        @include mobile-or-tablet-screen {
+            font-size: 1.8rem;
+        }
+    }
+
+    .competition-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.8rem;
+        font-size: 1.1rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.competition-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem;
+    color: var(--text-general);
+}
+
+.competition-settings-panel {
+    background: $casino-card-bg;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    @media (min-width: 768px) {
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 1.6rem;
+    }
+
+    .settings-title {
+        color: $casino-gold;
+        margin-bottom: 1.2rem;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .settings-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+
+            .setting-label {
+                color: rgba(255, 255, 255, 0.9);
+                font-weight: bold;
+            }
+
+            .setting-hint {
+                color: rgba(255, 255, 255, 0.7);
+                opacity: 0.7;
+            }
+        }
+    }
+}
+
+.required-deposit-notice {
+    display: block;
+    padding: 1rem;
+    background: rgba(255, 193, 7, 0.2);
+    border-radius: 0.5rem;
+    border-left: 4px solid $casino-gold;
+    color: $casino-gold;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.competition-start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 4rem 2rem;
+    background: $casino-card-bg;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent 30%,
+            rgba(255, 215, 0, 0.1) 50%,
+            transparent 70%
+        );
+        animation: shimmer 3s infinite;
+    }
+
+    .start-section-text {
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 500px;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+    }
+
+    .start-competition-button {
+        margin-top: 1rem;
+        min-width: auto;
+        width: 100%;
+        max-width: 400px;
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, $casino-gold 0%, $casino-gold-dark 100%);
+        border: none;
+        border-radius: 0.8rem;
+        color: #000;
+        font-weight: 900;
+        font-size: 1rem;
+        text-transform: uppercase;
+
+        @media (min-width: 768px) {
+            min-width: 250px;
+            width: auto;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.2rem;
+        }
+        letter-spacing: 1px;
+        box-shadow: 
+            0 4px 15px rgba(255, 215, 0, 0.4),
+            0 0 30px rgba(255, 215, 0, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        animation: pulse-glow 2s ease-in-out infinite;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(255, 215, 0, 0.6),
+                0 0 40px rgba(255, 215, 0, 0.5);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    .current-balance-text {
+        color: rgba(255, 255, 255, 0.9);
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.competition-active-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+    min-height: 0; // Allow flex child to shrink
+}
+
+.your-stats-card {
+    background: $casino-card-bg;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, $casino-gold, $casino-neon, $casino-gold);
+        animation: shimmer 2s infinite;
+    }
+
+    .stats-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        .stats-title {
+            color: $casino-gold;
+            margin: 0;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .give-up-button {
+            min-width: 120px;
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            color: #ff6b6b;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: rgba(255, 0, 0, 0.3);
+                border-color: #ff6b6b;
+            }
+        }
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            padding: 1.2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.8rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+
+            &:hover {
+                border-color: rgba(255, 215, 0, 0.5);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            }
+
+            &.rank-stat {
+                background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%);
+                border-color: rgba(255, 215, 0, 0.4);
+            }
+
+            .rank-display {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .stat-label {
+                color: rgba(255, 255, 255, 0.7);
+                opacity: 0.9;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .stat-value {
+                color: $casino-gold;
+                font-size: 1.8rem;
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+        }
+    }
+}
+
+.rank-emoji {
+    font-size: 2rem;
+    display: inline-block;
+    line-height: 1;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+
+    &.emoji-laughing {
+        animation: emoji-laughing 2s ease-in-out infinite;
+    }
+
+    &.emoji-smiling {
+        animation: emoji-smiling 2s ease-in-out infinite;
+    }
+
+    &.emoji-normal {
+        animation: emoji-normal 2s ease-in-out infinite;
+    }
+
+    &.emoji-sad {
+        animation: emoji-sad 2s ease-in-out infinite;
+    }
+}
+
+.rank-emoji-large {
+    font-size: 3rem;
+    display: inline-block;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+
+    &.emoji-laughing {
+        animation: emoji-laughing 2s ease-in-out infinite;
+    }
+
+    &.emoji-smiling {
+        animation: emoji-smiling 2s ease-in-out infinite;
+    }
+
+    &.emoji-normal {
+        animation: emoji-normal 2s ease-in-out infinite;
+    }
+
+    &.emoji-sad {
+        animation: emoji-sad 2s ease-in-out infinite;
+    }
+}
+
+.leaderboard-section {
+    background: $casino-card-bg;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden; // Prevent outer scrolling
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 400px); // Limit height to prevent page scrolling
+    min-height: 300px; // Minimum height for visibility
+
+    @media (min-width: 768px) {
+        border-radius: 1.5rem;
+        padding: 2rem;
+        max-height: calc(100vh - 350px);
+        min-height: 400px;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, $casino-gold, $casino-neon, $casino-gold);
+        animation: shimmer 2s infinite;
+    }
+
+    .leaderboard-title {
+        color: $casino-gold;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .leaderboard-table-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1;
+        min-height: 0; // Allow flex child to shrink
+        overflow: hidden; // Prevent outer scrolling
+    }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 70px minmax(100px, 1fr) 120px;
+            gap: 0.5rem;
+            padding: 0.8rem 0.5rem;
+            font-size: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(22, 33, 62, 0.98) 100%);
+            backdrop-filter: blur(10px);
+
+            @media (min-width: 768px) {
+                grid-template-columns: 150px 1fr 200px;
+                gap: 1rem;
+                padding: 1.2rem;
+                font-size: 0.9rem;
+            }
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 165, 0, 0.1) 100%);
+            border-radius: 0.8rem;
+            font-weight: bold;
+            color: $casino-gold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+
+            @include mobile-or-tablet-screen {
+                grid-template-columns: 80px 1fr 100px 100px;
+                font-size: 0.7rem;
+                padding: 0.8rem;
+            }
+        }
+
+    .leaderboard-table {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 0.5rem;
+        width: 100%;
+        min-height: 0; // Allow flex child to shrink and enable scrolling
+
+        @media (min-width: 768px) {
+            gap: 1rem;
+        }
+
+        // Custom scrollbar styling for casino theme
+        &::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, $casino-gold 0%, $casino-gold-dark 100%);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+
+            &:hover {
+                background: linear-gradient(135deg, $casino-gold-dark 0%, $casino-gold 100%);
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        // Firefox scrollbar
+        scrollbar-width: thin;
+        scrollbar-color: $casino-gold rgba(0, 0, 0, 0.3);
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 70px minmax(100px, 1fr) 120px;
+            gap: 0.5rem;
+            padding: 1rem 0.8rem;
+            min-height: 70px; // Ensure each row has its own space
+            flex-shrink: 0; // Prevent rows from shrinking
+
+            @media (min-width: 768px) {
+                grid-template-columns: 150px 1fr 200px;
+                gap: 1rem;
+                padding: 1.2rem 1.5rem;
+                min-height: 80px; // Larger rows on desktop
+            }
+            border-radius: 0.8rem;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0.5rem; // Extra spacing between rows
+
+            @include mobile-or-tablet-screen {
+                grid-template-columns: 80px 1fr 100px 100px;
+                padding: 1rem 0.8rem;
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background: transparent;
+                transition: all 0.3s ease;
+            }
+
+            &:hover {
+                background: rgba(255, 215, 0, 0.1);
+                border-color: rgba(255, 215, 0, 0.4);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+
+                &::before {
+                    background: $casino-gold;
+                }
+            }
+
+            &.rank-1 {
+                background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.1) 100%);
+                border-color: rgba(255, 215, 0, 0.5);
+                box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+                animation: float 3s ease-in-out infinite;
+
+                &::before {
+                    background: $casino-gold;
+                    width: 6px;
+                }
+            }
+
+            &.rank-2 {
+                background: linear-gradient(135deg, rgba(192, 192, 192, 0.15) 0%, rgba(169, 169, 169, 0.1) 100%);
+                border-color: rgba(192, 192, 192, 0.4);
+
+                &::before {
+                    background: #C0C0C0;
+                }
+            }
+
+            &.rank-3 {
+                background: linear-gradient(135deg, rgba(205, 127, 50, 0.15) 0%, rgba(184, 115, 51, 0.1) 100%);
+                border-color: rgba(205, 127, 50, 0.4);
+
+                &::before {
+                    background: #CD7F32;
+                }
+            }
+
+            &.current-user {
+                background: linear-gradient(135deg, rgba(106, 27, 154, 0.3) 0%, rgba(74, 20, 140, 0.2) 100%);
+                border-color: rgba(106, 27, 154, 0.6);
+                box-shadow: 0 0 20px rgba(106, 27, 154, 0.4);
+
+                &::before {
+                    background: $casino-purple;
+                    width: 6px;
+                }
+            }
+
+            .rank-col,
+            .name-col,
+            .balance-col {
+                display: flex;
+                align-items: center;
+            }
+
+            .rank-col {
+                .rank-badge {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.8rem;
+                    width: 100%;
+
+                    .rank-emoji {
+                        font-size: 2.5rem;
+                    }
+
+                    .rank-number {
+                        color: $casino-gold;
+                        font-size: 1.2rem;
+                        text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+                    }
+                }
+            }
+
+            .name-col {
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 1.1rem;
+
+                .you-badge {
+                    color: $casino-neon;
+                    font-weight: bold;
+                    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+                }
+            }
+
+            .balance-col {
+                color: $casino-gold;
+                justify-content: flex-end;
+                font-size: 1.1rem;
+                font-weight: bold;
+                text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+
+                .balance-amount {
+                    color: $casino-gold;
+                }
+            }
+        }
+    }
+}
